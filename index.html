@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TINKR — Think. Tinkr. Transform.</title>
+<meta name="description" content="TINKR builds clever AI-powered applications for small and medium businesses. Explore the TINKR Store, commission a custom app with TINKR Studio, or register interest in TINKR Space.">
+<meta name="theme-color" content="#0B203C">
+<meta property="og:title" content="TINKR — Business problems? We love those.">
+<meta property="og:description" content="AI-powered applications that make business easier. You bring the what if. We bring the how.">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="logo-wordmark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"TINKR","slogan":"Think. Tinkr. Transform.","description":"An independent technology company building AI-powered applications for small and medium businesses.","address":{"@type":"PostalAddress","addressLocality":"Madurai","addressCountry":"IN"}}
+</script>
+<style>
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+:root{
+  --navy:#0B203C; --navy-2:#12305A; --navy-3:#1B3F70;
+  --teal:#10BFC5; --teal-ink:#07898E; --teal-soft:#E3F8F9;
+  --yellow:#FFB900; --yellow-soft:#FFF4D6;
+  --white:#FFFFFF; --off:#F8FAFC; --line:#E3E8EF; --line-2:#CBD5E1;
+  --ink:#0B203C; --ink-2:#475569; --ink-3:#64748B;
+  --r-sm:12px; --r:20px; --r-lg:28px; --r-xl:40px;
+  --shadow-1:0 1px 2px rgba(11,32,60,.06),0 4px 14px rgba(11,32,60,.06);
+  --shadow-2:0 2px 6px rgba(11,32,60,.06),0 18px 50px -12px rgba(11,32,60,.22);
+  --f-head:"Plus Jakarta Sans",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  --wrap:1240px; --gutter:clamp(1.15rem,4vw,2.5rem);
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{-webkit-tap-highlight-color:transparent;margin:0;font-family:var(--f-body);color:var(--ink);background:var(--off);line-height:1.6;font-size:clamp(1rem,.96rem + .2vw,1.075rem);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.04;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:200;background:var(--navy);color:#fff;padding:.7rem 1rem;border-radius:10px;transition:top .2s}
+.skip:focus{top:1rem}
+
+/* type scale */
+.display{font-size:clamp(2.7rem,1.4rem + 6.4vw,6.4rem);letter-spacing:-.05em;line-height:.96}
+.h2{font-size:clamp(2.1rem,1.3rem + 3.6vw,4.3rem);letter-spacing:-.045em}
+.h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);letter-spacing:-.025em;line-height:1.15}
+.lede{font-size:clamp(1.08rem,1rem + .45vw,1.3rem);color:var(--ink-2);line-height:1.55;max-width:38ch}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font:600 .74rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";flex:none;width:19px;height:8px;border-radius:2px;background:linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 11px,var(--yellow) 11px 19px)}
+.eyebrow.no-dot::before{display:none}
+.hl{color:var(--teal-ink)}
+.on-navy .hl{color:var(--teal)}
+.muted{color:var(--ink-2)}
+
+/* buttons */
+.btn{--bg:var(--navy);--fg:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;background:var(--bg);color:var(--fg);font:700 1rem/1 var(--f-head);letter-spacing:-.01em;text-decoration:none;isolation:isolate;overflow:hidden;transition:transform .5s var(--spring),box-shadow .3s,background .3s;white-space:nowrap}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(16,191,197,.55),transparent 70%);opacity:0;transition:opacity .3s}
+.btn:hover::after{opacity:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(11,32,60,.5)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .ico{width:18px;height:18px;transition:transform .5s var(--spring)}
+.btn:hover .ico{transform:translateX(4px)}
+.btn--teal{--bg:var(--teal);--fg:var(--navy)}
+.btn--teal::after{background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 70%)}
+.btn--yellow{--bg:var(--yellow);--fg:var(--navy)}
+.btn--yellow::after{background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 70%)}
+.btn--ghost{--bg:transparent;--fg:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.on-navy .btn--ghost{--fg:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.on-navy .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn--sm{min-height:42px;padding:.6rem 1rem;font-size:.92rem}
+.link-arrow{display:inline-flex;align-items:center;gap:.4rem;font:700 .95rem var(--f-head);color:var(--navy);text-decoration:none}
+.link-arrow .ico{width:16px;height:16px;transition:transform .45s var(--spring)}
+.link-arrow:hover .ico{transform:translateX(4px)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .65rem;border-radius:999px;font:600 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:var(--yellow-soft);color:#7A5600}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:blink 2.4s infinite}
+.badge--teal{background:var(--teal-soft);color:#065F63}
+.badge--teal::before{background:var(--teal)}
+@keyframes blink{50%{opacity:.25}}
+
+/* =========================================================
+   2. LOADER
+   ========================================================= */
+.loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--off);animation:loaderOut .6s var(--ease-io) 1.6s forwards;pointer-events:none}
+.loader__stack{display:grid;grid-template-columns:repeat(2,26px);gap:6px;justify-items:center}
+.loader__stack i{width:26px;height:26px;border-radius:7px;background:var(--teal);opacity:0;translate:0 -40px;animation:drop .55s var(--spring) forwards}
+.loader__stack i:nth-child(2){background:var(--navy);animation-delay:.1s}
+.loader__stack i:nth-child(3){background:var(--navy);animation-delay:.2s}
+.loader__stack i:nth-child(4){background:var(--yellow);animation-delay:.3s;border-radius:50%;box-shadow:0 0 0 0 rgba(255,185,0,.6);animation:drop .55s var(--spring) .3s forwards,glow 1s ease-out .75s}
+.loader__word{grid-column:1/-1;justify-self:center;margin-top:18px;width:200px;max-width:none;height:auto;opacity:0;animation:fadeUp .5s var(--ease-out) .55s forwards}
+@keyframes drop{to{opacity:1;translate:0 0}}
+@keyframes glow{to{box-shadow:0 0 0 22px rgba(255,185,0,0)}}
+@keyframes fadeUp{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0)}}
+
+/* scroll progress (scroll-driven animation) */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:120;background:linear-gradient(90deg,var(--teal),var(--yellow));transform-origin:0 50%;transform:scaleX(0)}
+@supports (animation-timeline: scroll()){
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+  @keyframes grow{to{transform:scaleX(1)}}
+}
+
+/* =========================================================
+   3. NAVIGATION
+   ========================================================= */
+.nav{position:sticky;top:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;background:color-mix(in srgb,var(--off) 78%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.is-scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var(--off) 90%,transparent)}
+.nav__in{display:flex;align-items:center;gap:1.5rem;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+@media (min-width:1000px) and (max-width:1150px){.nav__links a{padding:.55rem .6rem;font-size:.9rem}}
+/* LOGO SLOT — replace the inner markup of .logo with the supplied TINKR logo <img> */
+.logo{display:inline-flex;align-items:center;text-decoration:none;color:var(--navy);font:800 1.5rem/1 var(--f-head);letter-spacing:-.02em}
+.logo img{height:40px;width:auto}
+
+.nav__links{display:none;margin-inline:auto;gap:.25rem;list-style:none;padding:0}
+.nav__links a{position:relative;display:block;padding:.55rem .85rem;border-radius:999px;text-decoration:none;font:600 .95rem var(--f-head);color:var(--ink-2);transition:color .2s,background .2s}
+.nav__links a:hover{color:var(--navy);background:rgba(11,32,60,.05)}
+.nav__links a[aria-current="page"]{color:var(--navy)}
+.nav__links a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--teal);translate:-50% 0;view-transition-name:navdot}
+.nav__cta{display:none}
+.nav__burger{margin-left:auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:1000px){.nav__links,.nav__cta{display:flex}.nav__burger{display:none}}
+.drawer{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100%);background:var(--white);color:var(--navy);translate:100% 0;transition:translate .55s var(--ease-out),display .55s allow-discrete,overlay .55s allow-discrete}
+.drawer[open]{translate:0 0}
+@starting-style{.drawer[open]{translate:100% 0}}
+.drawer::backdrop{background:rgba(11,32,60,0);backdrop-filter:blur(0);transition:all .4s allow-discrete}
+.drawer[open]::backdrop{background:rgba(11,32,60,.45);backdrop-filter:blur(4px)}
+@starting-style{.drawer[open]::backdrop{background:rgba(11,32,60,0)}}
+.drawer__in{display:flex;flex-direction:column;height:100%;padding:1.25rem 1.5rem 2rem}
+.drawer__top{display:flex;justify-content:space-between;align-items:center}
+.drawer__top .logo img{height:36px}
+.drawer__close{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--off);box-shadow:inset 0 0 0 1px var(--line)}
+.drawer nav{margin-top:2.5rem}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{opacity:0;translate:24px 0;transition:all .5s var(--ease-out);transition-delay:calc(var(--i)*55ms + 120ms)}
+.drawer[open] li{opacity:1;translate:0 0}
+@starting-style{.drawer[open] li{opacity:0;translate:24px 0}}
+.drawer a.dl{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);text-decoration:none;font:700 1.6rem var(--f-head);letter-spacing:-.03em}
+.drawer a.dl span{font:500 .75rem var(--f-body);color:var(--ink-3);letter-spacing:.1em}
+.drawer .btn{margin-top:auto}
+.dl-legal{display:flex;gap:1.25rem;padding-top:1.1rem;font-size:.85rem}
+.dl-legal a{color:var(--ink-2);text-decoration:none}
+
+/* =========================================================
+   4. SECTIONS / GENERIC
+   ========================================================= */
+.section{padding-block:clamp(4.5rem,3rem + 7vw,9rem)}
+.section--tight{padding-block:clamp(3rem,2rem + 4vw,5.5rem)}
+.sec-head>.badge{justify-self:start}
+.sec-head{display:grid;gap:1.1rem;margin-bottom:clamp(2.2rem,1.5rem + 3vw,4rem);max-width:820px}
+.on-navy{background:var(--navy);color:#fff}
+.on-navy .muted,.on-navy .lede{color:rgba(255,255,255,.72)}
+.on-navy .eyebrow{color:rgba(255,255,255,.7)}
+.dotgrid{background-image:radial-gradient(rgba(11,32,60,.09) 1px,transparent 1.2px);background-size:22px 22px}
+.on-navy.dotgrid{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px)}
+
+/* reveal on scroll (progressive: only hides when JS is running) */
+.js [data-reveal]{opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out);transition-delay:calc(var(--i,0)*80ms)}
+.js [data-reveal].is-in{opacity:1;translate:0 0}
+.js [data-reveal="scale"]{translate:0 0;scale:.94}
+.js [data-reveal="scale"].is-in{scale:1}
+/* split headline words */
+.split .w{display:inline-block;overflow:clip;vertical-align:top;padding:.1em .02em .08em;margin:-.1em -.02em -.08em}
+.split .w>span{display:inline-block;translate:0 105%;transition:translate 1s var(--ease-out);transition-delay:calc(var(--wi)*45ms)}
+.split.is-in .w>span{translate:0 0}
+
+/* views */
+[data-view][hidden]{display:none!important}
+::view-transition-old(root){animation:vtOut .32s var(--ease-io) both}
+::view-transition-new(root){animation:vtIn .55s var(--ease-out) both}
+@keyframes vtOut{to{opacity:0;translate:0 -14px;filter:blur(3px)}}
+@keyframes vtIn{from{opacity:0;translate:0 22px;filter:blur(3px)}}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero{position:relative;padding-top:clamp(2rem,1rem + 4vw,4.5rem);padding-bottom:clamp(3.5rem,2rem + 5vw,6rem);overflow:clip}
+.hero__grid{display:grid;gap:clamp(2.5rem,2rem + 3vw,4rem);align-items:center}
+@media (min-width:1000px){.hero__grid{grid-template-columns:1.1fr .9fr}}
+.hero__copy{display:grid;gap:1.6rem;justify-items:start}
+.hero__intro{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .5rem;border-radius:999px;background:var(--white);box-shadow:var(--shadow-1);font:600 .85rem var(--f-body);color:var(--ink-2)}
+.hero__intro b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--navy)}
+.hero__intro b .ico{width:14px;height:14px}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero__title{font-size:clamp(2.7rem,1.3rem + 4.9vw,5.5rem)}
+.hero__note{font-size:.85rem;color:var(--ink-3)}
+
+/* hero stage — modular composition */
+.stage{position:relative;width:min(100%,600px);aspect-ratio:1;margin:0 auto 2.5rem;container-type:inline-size;--px:0;--py:0;touch-action:manipulation}
+.stage__bg{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(16,191,197,.18),transparent 62%);filter:blur(4px);transition:background .8s}
+.stage[data-state="assembled"] .stage__bg{background:radial-gradient(circle at 50% 45%,rgba(255,185,0,.2),transparent 62%)}
+.stage__lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stage__lines line{stroke:var(--teal);stroke-width:1.5;stroke-dasharray:4 6;opacity:.55;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.stage__window{position:absolute;left:6%;top:9%;width:88%;height:82%;border-radius:6cqi;background:var(--white);box-shadow:var(--shadow-2);opacity:0;scale:.9;transition:opacity .6s var(--ease-out),scale .8s var(--spring)}
+.stage__window::before{content:"";position:absolute;left:5cqi;top:4.2cqi;width:1.8cqi;height:1.8cqi;border-radius:50%;background:#FF6B6B;box-shadow:3cqi 0 0 var(--yellow),6cqi 0 0 var(--teal)}
+.stage__window span{position:absolute;left:50%;top:3.3cqi;translate:-50% 0;font:700 2.5cqi var(--f-head);color:var(--ink-3);letter-spacing:.04em}
+.stage[data-state="assembled"] .stage__window{opacity:1;scale:1}
+.blk{position:absolute;left:var(--x);top:var(--y);width:var(--w,36%);height:var(--h,19%);padding:2.6cqi 3cqi;border-radius:4.2cqi;background:var(--white);box-shadow:var(--shadow-2);display:flex;flex-direction:column;justify-content:space-between;transition:left 1s var(--spring),top 1s var(--spring),width 1s var(--spring),height 1s var(--spring),box-shadow .4s,background .4s;transition-delay:calc(var(--k)*50ms);translate:calc(var(--px)*var(--d)*1px) calc(var(--py)*var(--d)*1px)}
+.blk__float{position:absolute;inset:0;border-radius:inherit}
+.blk__top{display:flex;align-items:center;gap:2cqi}
+.blk__ico{display:grid;place-items:center;width:7.4cqi;height:7.4cqi;border-radius:2.2cqi;background:var(--c);color:var(--navy)}
+.blk__ico .ico{width:4.2cqi;height:4.2cqi}
+.blk__lbl{font:700 3.1cqi/1.1 var(--f-head);letter-spacing:-.02em}
+.blk__bars{display:flex;gap:1.2cqi;align-items:flex-end;height:3.4cqi}
+.blk__bars i{flex:1;height:var(--bh);border-radius:1cqi;background:color-mix(in srgb,var(--c) 45%,#EEF2F6)}
+.stage[data-state="scattered"] .blk{animation:float 6s ease-in-out infinite;animation-delay:calc(var(--k)*-1.2s)}
+@keyframes float{50%{margin-top:-1.6cqi}}
+.stage[data-state="assembled"] .blk{left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah);box-shadow:inset 0 0 0 1px var(--line);background:var(--off);translate:0 0}
+.bulb{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;--x:39%;--y:38%;--s:22%;border-radius:30%;background:var(--navy);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-2);transition:left 1s var(--spring),top 1s var(--spring),width 1s var(--spring),background .5s;z-index:2;translate:calc(var(--px)*-.6px) calc(var(--py)*-.6px)}
+.bulb .ico{width:46%;height:46%;stroke-width:1.75;transition:color .5s,filter .5s}
+.bulb::after{content:"";position:absolute;inset:-18%;border-radius:40%;background:radial-gradient(circle,rgba(255,185,0,.55),transparent 65%);opacity:0;transition:opacity .8s;z-index:-1}
+.stage[data-state="assembled"] .bulb{--x:76%;--y:3%;--s:17%;translate:0 0}
+.stage[data-state="assembled"] .bulb .ico{color:var(--yellow);filter:drop-shadow(0 0 6px rgba(255,185,0,.8))}
+.stage[data-state="assembled"] .bulb::after{opacity:1;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.12;opacity:.7}}
+.stage__toggle{position:absolute;left:50%;bottom:-9%;translate:-50% 0;z-index:3}
+@media (min-width:600px) and (max-width:999px){.stage{width:min(100%,520px)}}
+@media (max-height:500px) and (orientation:landscape){.stage{width:min(100%,380px)}}
+.stage__hint{position:absolute;right:2%;top:92%;font-size:.75rem;color:var(--ink-3)}
+
+/* marquee */
+.marquee{overflow:clip;border-block:1px solid var(--line);background:var(--white);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee__track{display:flex;gap:2.5rem;width:max-content;padding-block:1.15rem;animation:marq 38s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:2.5rem;font:700 clamp(1rem,.9rem + .5vw,1.35rem) var(--f-head);letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:3px;background:var(--teal);rotate:45deg}
+.marquee span:nth-child(3n)::after{background:var(--yellow);border-radius:50%}
+@keyframes marq{to{translate:-50% 0}}
+
+/* =========================================================
+   6. HEADACHES (flip cards)
+   ========================================================= */
+.pains{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pain{perspective:1200px;text-align:left;min-height:180px}
+@media (min-width:700px){.pain{min-height:230px}}
+.pain__in{display:grid;height:100%;transition:transform .9s var(--spring);transform-style:preserve-3d}
+.pain[aria-expanded="true"] .pain__in{transform:rotateY(180deg)}
+.pain__face{grid-area:1/1;display:flex;flex-direction:column;gap:1rem;padding:1.6rem;border-radius:var(--r-lg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pain__front{background:var(--white);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s}
+.pain:hover .pain__front{box-shadow:inset 0 0 0 1.5px var(--navy),var(--shadow-1)}
+.pain__back{background:var(--navy);color:#fff;transform:rotateY(180deg)}
+.pain__num{font:600 .75rem var(--f-body);letter-spacing:.14em;color:var(--ink-3)}
+.pain__q{font:800 clamp(1.35rem,1.2rem + .6vw,1.7rem)/1.12 var(--f-head);letter-spacing:-.03em;margin-top:auto}
+.pain__flip{display:flex;align-items:center;justify-content:space-between;font:600 .85rem var(--f-body);color:var(--ink-2)}
+.pain__flip i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-style:normal;transition:rotate .5s var(--spring)}
+.pain:hover .pain__flip i{rotate:90deg}
+.pain__back .pain__txt{color:rgba(255,255,255,.82);font-size:.98rem}
+.pain__back .h4{font:700 1.15rem var(--f-head);letter-spacing:-.02em;color:var(--teal)}
+.pain__back .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.55)}
+
+/* =========================================================
+   7. TINKR MACHINE
+   ========================================================= */
+.machine{display:grid;gap:clamp(1.5rem,1rem + 2vw,2.5rem);border-radius:var(--r-xl);background:var(--white);box-shadow:var(--shadow-2);padding:clamp(1.25rem,1rem + 2vw,2.75rem);position:relative;overflow:clip}
+@media (min-width:760px){.machine{grid-template-columns:1.15fr .85fr;align-items:start}.m-vis{position:sticky;top:calc(var(--nav-h) + 1rem);min-height:360px}}
+.m-steps{display:flex;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.m-steps li{flex:1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.m-steps li::after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease-out)}
+.m-steps li.done::after{transform:scaleX(1)}
+.m-panel{display:grid;gap:1.25rem;animation:fadeUp .6s var(--ease-out)}
+.m-panel h3{font-size:clamp(1.35rem,1.15rem + .8vw,1.8rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1rem;border-radius:999px;background:var(--off);box-shadow:inset 0 0 0 1.5px var(--line);font:600 .95rem var(--f-head);color:var(--navy);transition:all .35s var(--spring)}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--navy);transform:translateY(-2px)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.chip .ico{width:16px;height:16px}
+.m-or{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em}
+.m-or::before,.m-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.m-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.m-back{font:600 .9rem var(--f-head);color:var(--ink-2);padding:.6rem .4rem;text-decoration:underline;text-underline-offset:4px}
+.m-honest{font-size:.8rem;color:var(--ink-3);display:flex;gap:.5rem;align-items:flex-start}
+.m-honest .ico{width:16px;height:16px;margin-top:3px;color:var(--teal-ink)}
+
+/* machine visual */
+.m-vis{position:relative;border-radius:var(--r-lg);background:var(--navy);min-height:clamp(240px,40vw,340px);display:grid;place-items:center;overflow:clip;isolation:isolate}
+.m-vis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:18px 18px;z-index:-1}
+.m-core{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(64%,240px);aspect-ratio:1;padding:14px;border-radius:26px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.m-core i{border-radius:9px;background:rgba(255,255,255,.07);transition:background .4s,scale .55s var(--spring),translate .55s var(--spring),opacity .4s}
+.m-vis[data-phase="idle"] .m-core i{animation:idle 3.2s ease-in-out infinite;animation-delay:calc(var(--n)*-0.2s)}
+@keyframes idle{50%{background:rgba(16,191,197,.25)}}
+.m-core i.on{background:var(--c,var(--teal));scale:1}
+.m-vis[data-phase="build"] .m-core i:not(.on){opacity:.35;scale:.7}
+.m-vis[data-phase="done"] .m-core{animation:pop .7s var(--spring)}
+@keyframes pop{40%{scale:1.06}}
+.m-label{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;font:600 .78rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.m-label b{color:var(--teal)}
+.m-feed{position:absolute;top:1rem;left:1rem;right:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.m-feed span{padding:.3rem .6rem;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.75rem;animation:fadeUp .5s var(--ease-out)}
+.result{display:grid;gap:1rem;padding:1.4rem;border-radius:var(--r-lg);background:var(--off);box-shadow:inset 0 0 0 1px var(--line)}
+.result__head{display:flex;gap:1rem;align-items:center}
+.result__ico{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--c);color:var(--navy);flex:none}
+.result h4{font:800 1.4rem/1.1 var(--f-head);letter-spacing:-.03em}
+
+/* =========================================================
+   8. OFFERINGS + CARDS
+   ========================================================= */
+.trio{display:grid;gap:1rem}
+@media (min-width:1024px){.trio{grid-template-columns:repeat(3,1fr)}}
+.offer{position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.75rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;overflow:clip;transition:transform .6s var(--spring),box-shadow .4s}
+.offer:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-2)}
+.offer__art{position:relative;aspect-ratio:16/10;border-radius:var(--r);background:var(--bg);overflow:clip;margin-bottom:.4rem}
+.offer__art svg{position:absolute;inset:0;width:100%;height:100%}
+.offer__art .badge{position:absolute;top:.9rem;right:.9rem;z-index:2;box-shadow:var(--shadow-1)}
+.offer .float{animation:ofloat 5s ease-in-out infinite;transform-box:fill-box}
+.offer .float.d2{animation-delay:-1.7s}.offer .float.d3{animation-delay:-3.3s}
+@keyframes ofloat{50%{transform:translateY(-6px)}}
+.offer .glow{animation:oglow 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes oglow{50%{opacity:.45;transform:scale(1.15)}}
+.offer .art-move{transition:transform .9s var(--spring);transform-box:fill-box}
+.offer:hover .art-move{transform:translateY(-8px)}
+.offer:hover .art-move.r{transform:translate(6px,-4px) rotate(4deg)}
+
+
+.offer{color:var(--navy)}
+.on-navy .offer .eyebrow{color:var(--ink-2)}
+.offer h3{font-size:1.6rem}
+.offer p{color:var(--ink-2)}
+.offer .link-arrow{margin-top:auto}
+@media (min-width:600px) and (max-width:1023px){.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.75rem;row-gap:.7rem;align-content:center;justify-items:start;text-align:left}.offer__art{grid-row:1/span 5;margin:0;justify-self:stretch;width:100%;align-self:stretch;aspect-ratio:auto;min-height:220px}.offer>*:not(.offer__art){grid-column:2}.offer .link-arrow{margin-top:.25rem}}
+
+/* app cards */
+.store-bar{display:grid;gap:1rem;margin-bottom:1.5rem}
+.search{position:relative}
+.search .ico{position:absolute;left:1.1rem;top:50%;translate:0 -50%;color:var(--ink-3);width:20px;height:20px}
+.search input{width:100%;min-height:58px;padding:.9rem 1rem .9rem 3.1rem;border-radius:999px;border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line),var(--shadow-1);font-size:1.05rem;transition:box-shadow .3s}
+.search input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--teal),0 0 0 5px rgba(16,191,197,.15)}
+.filters{display:grid;gap:.75rem}
+.filters__row{display:flex;gap:.75rem;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.filters__row::-webkit-scrollbar{display:none}
+.filters__lbl{font:600 .72rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);flex:none;width:72px}
+.filters .chip{flex:none;min-height:40px;padding:.45rem .9rem;font-size:.88rem}
+.count{font-size:.9rem;color:var(--ink-2);margin:1.25rem 0 1rem}
+.apps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media (min-width:700px){.apps--three{grid-template-columns:repeat(3,minmax(0,1fr))}.apps--three .app__art{height:150px}.apps--three .app__body{padding:1.1rem}}
+@media (min-width:700px) and (max-width:1023px){.apps--three .app__reveal{display:none}}
+.app{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;overflow:clip;transition:transform .6s var(--spring),box-shadow .4s;view-transition-class:card}
+.app:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-2)}
+.app__art{position:relative;height:180px;background:var(--bg);display:grid;place-items:center;overflow:clip}
+.app__art .ico-wrap{display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:var(--white);color:var(--navy);box-shadow:var(--shadow-2);z-index:1;transition:scale .6s var(--spring),rotate .6s var(--spring)}
+.app__art .ico-wrap .ico{width:34px;height:34px}
+.app:hover .ico-wrap{scale:1.08;rotate:-6deg}
+.app__art .badge{position:absolute;top:1rem;left:1rem;z-index:1}
+.deco i{position:absolute;border-radius:14px;background:rgba(255,255,255,.35);transition:transform .9s var(--spring)}
+.app:hover .deco i{transform:translate(var(--tx),var(--ty)) rotate(var(--tr))}
+.app__body{display:flex;flex-direction:column;gap:.6rem;padding:1.35rem 1.4rem 1.4rem;flex:1}
+.app__body h3{font-size:1.35rem;letter-spacing:-.03em}
+.app__body p{color:var(--ink-2);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
+.tag{padding:.25rem .6rem;border-radius:999px;background:var(--off);box-shadow:inset 0 0 0 1px var(--line);font-size:.75rem;color:var(--ink-2)}
+.app__reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease-out)}
+.app__reveal>div{overflow:hidden}
+.app:hover .app__reveal,.app:focus-visible .app__reveal{grid-template-rows:1fr}
+@media (hover:none){.app__reveal{grid-template-rows:1fr}}
+.app__reveal ul{margin:.6rem 0 0;padding:0;list-style:none;display:grid;gap:.35rem;font-size:.9rem;color:var(--ink-2)}
+.app__reveal li{display:flex;gap:.5rem}
+.app__reveal li .ico{width:16px;height:16px;color:var(--teal-ink);margin-top:4px}
+.app__foot{margin-top:auto;padding-top:.9rem;display:flex;justify-content:space-between;align-items:center}
+.empty{padding:3rem 1.5rem;text-align:center;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:1rem;justify-items:center}
+
+/* app detail */
+.crumb{display:inline-flex;align-items:center;gap:.5rem;font:600 .9rem var(--f-head);color:var(--ink-2);text-decoration:none;margin-bottom:1.5rem}
+.crumb .ico{width:16px;height:16px;rotate:180deg;transition:translate .4s var(--spring)}
+.crumb:hover .ico{translate:-4px 0}
+.d-hero{display:grid;gap:2rem;align-items:center;margin-bottom:clamp(2.5rem,2rem + 3vw,4.5rem)}
+@media (min-width:900px){.d-hero{grid-template-columns:1.1fr .9fr}}
+.d-art{position:relative;aspect-ratio:5/4;border-radius:var(--r-xl);background:var(--bg);display:grid;place-items:center;overflow:clip}
+.d-art .ico-wrap{display:grid;place-items:center;width:30%;aspect-ratio:1;border-radius:28%;background:#fff;box-shadow:var(--shadow-2);z-index:1;animation:bob 5s ease-in-out infinite}
+.d-art .ico-wrap .ico{width:44%;height:44%}
+@keyframes bob{50%{translate:0 -10px;rotate:-3deg}}
+.d-art .deco i{animation:drift 7s ease-in-out infinite;animation-delay:calc(var(--n)*-1.4s)}
+@keyframes drift{50%{transform:translate(var(--tx),var(--ty)) rotate(var(--tr))}}
+.d-grid{display:grid;gap:1rem}
+@media (min-width:900px){.d-grid{grid-template-columns:repeat(2,1fr)}}
+.d-card{padding:1.6rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:.9rem;align-content:start}
+.d-card h3{font-size:1.2rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem}
+.d-card h3 .ico{width:20px;height:20px;color:var(--teal-ink)}
+.d-card ul{margin:0;padding:0;list-style:none;display:grid;gap:.55rem;color:var(--ink-2)}
+.d-card li{display:flex;gap:.6rem}
+.d-card li .ico{width:18px;height:18px;color:var(--teal-ink);margin-top:3px}
+.d-wide{grid-column:1/-1}
+.flow{display:grid;gap:.75rem;counter-reset:f}
+@media (min-width:900px){.flow{grid-template-columns:repeat(var(--n),1fr)}}
+.flow li{position:relative;list-style:none;padding:1.1rem;border-radius:var(--r);background:var(--off);box-shadow:inset 0 0 0 1px var(--line);font-size:.93rem;color:var(--ink-2)}
+.flow li::before{counter-increment:f;content:counter(f,decimal-leading-zero);display:block;font:800 .8rem var(--f-head);color:var(--teal-ink);margin-bottom:.4rem;letter-spacing:.06em}
+.flow{padding:0;margin:0}
+.d-status{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.6rem;border-radius:var(--r-lg);background:var(--yellow-soft)}
+.note{font-size:.85rem;color:var(--ink-3)}
+
+/* =========================================================
+   9. STUDIO / SPACE / HOW / ABOUT
+   ========================================================= */
+.page-hero{padding-top:clamp(2.5rem,1.5rem + 5vw,6rem);padding-bottom:clamp(2.5rem,2rem + 3vw,4.5rem)}
+.page-hero .display{max-width:13ch}
+.paths{display:grid;gap:1rem}
+@media (min-width:860px){.paths{grid-template-columns:1fr 1fr}}
+.path{display:grid;gap:.9rem;padding:2rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform .6s var(--spring),box-shadow .4s}
+.path:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-2)}
+.path__ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--c);color:var(--navy)}
+
+.journey{border-radius:var(--r-xl);padding:clamp(1.25rem,1rem + 2vw,2.5rem)}
+.j-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;position:relative}
+@media (min-width:760px){.j-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.j-tab{position:relative;display:grid;gap:.35rem;justify-items:start;padding:1rem;border-radius:var(--r);background:rgba(255,255,255,.05);text-align:left;color:rgba(255,255,255,.65);transition:background .4s,color .4s}
+.j-tab:hover{background:rgba(255,255,255,.1);color:#fff}
+.j-tab b{font:800 clamp(.92rem,.8rem + .5vw,1.15rem) var(--f-head);letter-spacing:-.02em}
+@media (max-width:480px){.j-tab{padding:.75rem .6rem}.j-tab b{font-size:.85rem;letter-spacing:-.03em}}
+.j-tab small{font-size:.72rem;letter-spacing:.12em}
+.j-tab[aria-selected="true"]{background:var(--teal);color:var(--navy)}
+.j-panel{display:grid;gap:1.5rem;margin-top:1.5rem;padding:clamp(1.25rem,1rem + 1.5vw,2rem);border-radius:var(--r-lg);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+@media (min-width:860px){.j-panel{grid-template-columns:1.2fr .8fr;align-items:center}}
+.j-panel h3{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.4rem)}
+.j-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:.6rem}
+.j-panel li{display:flex;gap:.6rem;color:rgba(255,255,255,.85)}
+.j-panel li .ico{width:18px;height:18px;color:var(--teal);margin-top:4px}
+.j-anim{animation:fadeUp .55s var(--ease-out)}
+.j-bar{height:4px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:1.25rem;overflow:hidden}
+.j-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));width:var(--p);transition:width .7s var(--ease-out)}
+
+/* reuse diagram */
+.reuse{display:grid;gap:2rem;align-items:center}
+@media (min-width:960px){.reuse{grid-template-columns:.9fr 1.1fr}}
+.reuse__vis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rapp{display:grid;gap:6px;padding:12px;border-radius:22px;background:var(--white);box-shadow:var(--shadow-1)}
+.rapp i{height:34px;border-radius:9px;background:var(--teal-soft);box-shadow:inset 0 0 0 1px rgba(16,191,197,.35)}
+.rapp i.u{background:var(--yellow);box-shadow:none}
+.rapp small{font:700 .78rem var(--f-head);text-align:center;color:var(--ink-2);margin-top:4px}
+.js .reuse__vis i{opacity:0;translate:0 -30px;transition:opacity .5s,translate .8s var(--spring);transition-delay:calc(var(--d)*90ms)}
+.js .reuse__vis.is-in i{opacity:1;translate:0 0}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend span::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--teal-soft);box-shadow:inset 0 0 0 1px rgba(16,191,197,.5)}
+.legend span.u::before{background:var(--yellow);box-shadow:none}
+
+/* forms */
+.form-wrap{display:grid;gap:2rem}
+@media (min-width:960px){.form-wrap{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.form{display:grid;gap:1.1rem;padding:clamp(1.25rem,1rem + 2vw,2.25rem);border-radius:var(--r-xl);background:var(--white);box-shadow:var(--shadow-2)}
+.form .row{display:grid;gap:1.1rem}
+@media (min-width:640px){.form .row{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.4rem}
+.field label,.field legend{font:600 .9rem var(--f-head);color:var(--navy)}
+.field label small{font:500 .8rem var(--f-body);color:var(--ink-3)}
+.field input:not([type=checkbox]),.field select,.field textarea{width:100%;min-height:50px;padding:.75rem .95rem;border-radius:14px;border:0;background:var(--off);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s,background .25s;font-size:1rem}
+.field textarea{min-height:120px;resize:vertical}
+.field select{appearance:none;-webkit-appearance:none;padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230B203C' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center}
+.field .chip{white-space:nowrap;gap:.45rem}
+.field .chip input{width:16px;height:16px;margin:0}
+.field input:not([type=checkbox]):focus,.field select:focus,.field textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--teal),0 0 0 4px rgba(16,191,197,.14)}
+.field[data-invalid] input:not([type=checkbox]),.field[data-invalid] select,.field[data-invalid] textarea{box-shadow:inset 0 0 0 2px #D6455D}
+.err{font-size:.82rem;color:#B42340;min-height:0}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:var(--ink-2)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.check[data-invalid]{color:#B42340}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form__foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between}
+.form-state{display:grid;gap:1rem;justify-items:start;padding:clamp(1.5rem,1rem + 2vw,2.5rem);border-radius:var(--r-xl);background:var(--white);box-shadow:var(--shadow-2);animation:fadeUp .6s var(--ease-out)}
+.form-state .tick{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--teal);color:var(--navy)}
+.form-state .tick .ico{width:30px;height:30px;stroke-width:3;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s var(--ease-out) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.form-state pre{white-space:pre-wrap;font:500 .85rem/1.5 ui-monospace,monospace;background:var(--off);padding:1rem;border-radius:14px;width:100%;max-height:220px;overflow:auto}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rot .7s linear infinite}
+@keyframes rot{to{rotate:360deg}}
+
+/* modal */
+.modal{overflow-y:auto;overscroll-behavior:contain;border:0;padding:0;width:min(640px,100% - 1.5rem);max-height:min(92dvh,900px);border-radius:var(--r-xl);background:transparent;opacity:0;translate:0 30px;scale:.97;transition:opacity .4s var(--ease-out),translate .55s var(--spring),scale .55s var(--spring),display .4s allow-discrete,overlay .4s allow-discrete}
+.modal[open]{opacity:1;translate:0 0;scale:1}
+@starting-style{.modal[open]{opacity:0;translate:0 30px;scale:.97}}
+.modal::backdrop{background:rgba(11,32,60,0);transition:all .4s allow-discrete}
+.modal[open]::backdrop{background:rgba(11,32,60,.55);backdrop-filter:blur(6px)}
+@starting-style{.modal[open]::backdrop{background:rgba(11,32,60,0)}}
+.modal__x{position:absolute;right:1rem;top:1rem;z-index:2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--off)}
+.modal .form,.modal .form-state{box-shadow:none}
+.modal__head{display:grid;gap:.5rem;padding-right:3rem}
+.modal__head h2{font-size:clamp(1.5rem,1.3rem + 1vw,2rem)}
+
+/* space illustration */
+.space-art{border-radius:var(--r-xl);overflow:clip;background:var(--navy);position:relative}
+.space-art svg{width:100%;height:auto}
+.space-art figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.75rem;color:rgba(255,255,255,.6);letter-spacing:.06em}
+.space-art .scr{animation:scr 4s ease-in-out infinite;animation-delay:calc(var(--n)*-1.3s)}
+@keyframes scr{50%{opacity:.55}}
+.space-art .lamp{animation:lamp 3.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes lamp{50%{opacity:.6}}
+.exp{display:grid;gap:1rem}
+@media (min-width:860px){.exp{grid-template-columns:repeat(3,1fr)}}
+.exp article{padding:1.75rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:.8rem;align-content:start}
+.exp .n{font:800 3.2rem/1 var(--f-head);letter-spacing:-.05em;color:var(--line-2)}
+.exp h3{font-size:1.5rem}
+
+/* how it works timeline */
+.timeline{position:relative;display:grid;gap:clamp(1rem,.5rem + 2vw,2rem);padding-left:clamp(3.2rem,2.5rem + 2vw,5rem);margin:0;list-style:none}
+.timeline::before,.timeline::after{content:"";position:absolute;left:clamp(1.15rem,.9rem + .8vw,1.75rem);top:.5rem;bottom:.5rem;width:3px;border-radius:9px;background:var(--line)}
+.timeline::after{background:linear-gradient(var(--teal),var(--yellow));transform-origin:top;transform:scaleY(var(--fill,0))}
+@supports (animation-timeline: view()){
+  .timeline::after{animation:fillY linear both;animation-timeline:view();animation-range:entry 30% exit 60%}
+  @keyframes fillY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+.tstep{position:relative;padding:1.6rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:.6rem}
+.tstep::before{content:attr(data-n);position:absolute;left:calc(-1*clamp(3.2rem,2.5rem + 2vw,5rem) + clamp(1.15rem,.9rem + .8vw,1.75rem) - 18px + 1.5px);top:1.5rem;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 .9rem var(--f-head)}
+.tstep h3{font-size:clamp(1.35rem,1.2rem + .7vw,1.8rem)}
+.callout{display:flex;gap:1rem;align-items:flex-start;padding:1.5rem;border-radius:var(--r-lg);background:var(--teal-soft)}
+.callout .ico{color:var(--teal-ink);margin-top:2px}
+
+/* about */
+.quote{font:700 clamp(1.5rem,1.15rem + 1.7vw,2.6rem)/1.2 var(--f-head);letter-spacing:-.03em;max-width:28ch}
+.quote span{color:var(--teal)}
+.principles{display:grid;gap:1rem}
+@media (min-width:860px){.principles{grid-template-columns:repeat(3,1fr)}}
+.principles article{padding:1.75rem;border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:.8rem;align-content:start;justify-items:start}
+.globe{position:relative;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%}
+.globe svg{width:100%;height:100%}
+.globe .ring{transform-origin:center;transform-box:fill-box;animation:ring 3.6s var(--ease-out) infinite}
+.globe .ring:nth-of-type(2){animation-delay:1.2s}.globe .ring:nth-of-type(3){animation-delay:2.4s}
+@keyframes ring{from{scale:.2;opacity:.9}to{scale:3.2;opacity:0}}
+.globe .arc{stroke-dasharray:6 8;animation:dash 2s linear infinite}
+
+/* closing CTA */
+.closing{position:relative;overflow:clip;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.closing__in{display:grid;gap:1.75rem;justify-items:start;position:relative;z-index:1}
+.closing .display{max-width:14ch}
+.closing__blocks{position:absolute;inset:0;pointer-events:none}
+.closing__blocks i{position:absolute;border-radius:22%;opacity:.9;animation:float2 9s ease-in-out infinite;animation-delay:calc(var(--n)*-1.5s)}
+@keyframes float2{50%{translate:0 -18px;rotate:8deg}}
+
+/* footer */
+.footer{background:var(--white);color:var(--ink-2);padding-block:clamp(3rem,2rem + 3vw,4.5rem) 1.75rem;border-top:1px solid var(--line)}
+.footer__in{display:grid;gap:2.25rem 1.5rem;grid-template-columns:1fr 1fr}
+@media (min-width:600px) and (max-width:959px){.footer__in{grid-template-columns:repeat(3,1fr)}}
+.footer__brand{grid-column:1/-1}
+@media (min-width:960px){.footer__in{grid-template-columns:1.6fr 1fr 1fr 1fr}.footer__brand{grid-column:auto}}
+.footer__brand{display:grid;gap:1rem;align-content:start;justify-items:start}
+.footer__brand img{width:min(230px,62vw);height:auto}
+.footer__brand p{font-size:.95rem;max-width:32ch}
+.footer__mail{display:inline-flex;align-items:center;gap:.5rem;font-weight:600!important;color:var(--teal-ink)!important}
+.footer__mail .ico{width:18px;height:18px}
+.footer h2{font:700 .74rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1.1rem}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.footer a{text-decoration:none;color:var(--navy);font-weight:500;transition:color .2s}
+.footer a:hover{color:var(--teal-ink)}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;margin-top:clamp(2.5rem,2rem + 2vw,3.5rem);padding-top:1.5rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-3)}
+.footer__legal{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.footer__legal a{color:var(--ink-2);font-weight:500}
+
+.link-plain{font:500 1rem var(--f-body);color:var(--navy);text-align:left;transition:color .2s}
+.link-plain:hover{color:var(--teal-ink)}
+
+/* legal pages */
+.legal{max-width:780px}
+.legal__draft{display:flex;gap:.8rem;align-items:flex-start;padding:1.1rem 1.25rem;border-radius:var(--r);background:var(--yellow-soft);color:#5C4100;font-size:.92rem;margin-bottom:2.5rem}
+.legal__draft .ico{color:#9A6B00;margin-top:1px}
+.legal h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);letter-spacing:-.025em;margin:2.4rem 0 .8rem}
+.legal p,.legal li{color:var(--ink-2)}
+.legal p+p,.legal ul+p{margin-top:.9rem}
+.legal ul{padding-left:1.2rem;margin:.6rem 0 0;display:grid;gap:.45rem}
+.legal__meta{font-size:.9rem;color:var(--ink-3)}
+/* toast */
+.toast{position:fixed;left:50%;bottom:1.25rem;translate:-50% 150%;opacity:0;visibility:hidden;z-index:400;padding:.85rem 1.2rem;border-radius:999px;background:var(--navy);color:#fff;font:600 .92rem var(--f-head);box-shadow:var(--shadow-2);transition:translate .55s var(--spring)}
+.toast.show{translate:-50% 0;opacity:1;visibility:visible}
+
+/* =========================================================
+   10. REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  .loader{display:none}
+  .js [data-reveal],.split .w>span{opacity:1!important;translate:none!important;scale:none!important}
+  .marquee__track{animation:none}
+  .pain[aria-expanded="true"] .pain__in{transform:none}
+  .pain[aria-expanded="true"] .pain__front{visibility:hidden}
+  .pain__back{transform:none;visibility:hidden}
+  .pain[aria-expanded="true"] .pain__back{visibility:visible}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><div class="loader__stack"><i></i><i></i><i></i><i></i><img class="loader__word" src="logo.webp" alt="" width="720" height="346"></div></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- SVG icon sprite (Lucide-style, ISC licensed shapes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-sales" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="logo" href="#home" aria-label="TINKR home"><img src="logo-wordmark.webp" alt="TINKR" width="640" height="256"></a>
+    <ul class="nav__links" role="list">
+      <li><a href="#store" data-nav="store">Explore Apps</a></li>
+      <li><a href="#studio" data-nav="studio">TINKR Studio</a></li>
+      <li><a href="#space" data-nav="space">TINKR Space</a></li>
+      <li><a href="#how-it-works" data-nav="how-it-works">How It Works</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+    </ul>
+    <button class="btn btn--sm nav__cta" data-enquire="general">Let's Tinkr <svg class="ico"><use href="#i-arrow"/></svg></button>
+    <button class="nav__burger" aria-label="Open menu" aria-haspopup="dialog" aria-controls="drawer" id="burger"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer__in">
+    <div class="drawer__top"><a class="logo" href="#home" aria-label="TINKR home"><img src="logo-wordmark.webp" alt="TINKR" width="640" height="256"></a><button class="drawer__close" aria-label="Close menu" data-close><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Mobile">
+      <ul>
+        <li style="--i:0"><a class="dl" href="#home">Home <span>01</span></a></li>
+        <li style="--i:1"><a class="dl" href="#store">Explore Apps <span>02</span></a></li>
+        <li style="--i:2"><a class="dl" href="#studio">TINKR Studio <span>03</span></a></li>
+        <li style="--i:3"><a class="dl" href="#space">TINKR Space <span>04</span></a></li>
+        <li style="--i:4"><a class="dl" href="#how-it-works">How It Works <span>05</span></a></li>
+        <li style="--i:5"><a class="dl" href="#about">About <span>06</span></a></li>
+        <li style="--i:6" class="dl-legal"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn--teal" data-enquire="general">Let's Tinkr <svg class="ico"><use href="#i-arrow"/></svg></button>
+  </div>
+</dialog>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== HOME ===================== -->
+<div data-view="home">
+  <section class="hero dotgrid" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="hero__intro" data-reveal><b><svg class="ico"><use href="#i-bulb"/></svg></b>Big ideas for businesses of every size.</span>
+        <h1 class="display split hero__title" id="hero-title" data-split>Business problems?<br> <span class="hl">We love those.</span></h1>
+        <p class="lede" data-reveal style="--i:3">From the little things slowing you down to the big ideas keeping you up at night, we build clever AI-powered applications that make business easier.</p>
+        <div class="hero__ctas" data-reveal style="--i:4">
+          <a class="btn" href="#machine">Tell Us Your Problem <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#store">Explore the App Store</a>
+        </div>
+      </div>
+      <div class="stage" id="stage" data-state="scattered" data-reveal="scale" style="--i:2">
+        <div class="stage__bg"></div>
+        <svg class="stage__lines" aria-hidden="true"></svg>
+        <div class="stage__window" aria-hidden="true"><span>YOUR APP</span></div>
+        <!-- blocks: x/y scattered, ax/ay assembled -->
+        <div class="blk" aria-hidden="true" style="--k:0;--d:-.9;--c:var(--teal);--x:1%;--y:8%;--ax:12%;--ay:22%;--aw:37%;--ah:20%"><div class="blk__top"><span class="blk__ico"><svg class="ico"><use href="#i-sales"/></svg></span><span class="blk__lbl">Sales</span></div><div class="blk__bars"><i style="--bh:40%"></i><i style="--bh:65%"></i><i style="--bh:50%"></i><i style="--bh:90%"></i></div></div>
+        <div class="blk" aria-hidden="true" style="--k:1;--d:.7;--c:var(--yellow);--x:60%;--y:3%;--ax:51%;--ay:22%;--aw:37%;--ah:20%"><div class="blk__top"><span class="blk__ico"><svg class="ico"><use href="#i-box"/></svg></span><span class="blk__lbl">Inventory</span></div><div class="blk__bars"><i style="--bh:80%"></i><i style="--bh:60%"></i><i style="--bh:35%"></i><i style="--bh:20%"></i></div></div>
+        <div class="blk" aria-hidden="true" style="--k:2;--d:-.5;--c:#9BE7EA;--x:63%;--y:40%;--ax:12%;--ay:45%;--aw:37%;--ah:20%"><div class="blk__top"><span class="blk__ico"><svg class="ico"><use href="#i-chat"/></svg></span><span class="blk__lbl">Customer chat</span></div><div class="blk__bars"><i style="--bh:100%"></i><i style="--bh:100%"></i><i style="--bh:0%"></i><i style="--bh:0%"></i></div></div>
+        <div class="blk" aria-hidden="true" style="--k:3;--d:.9;--c:#FFD666;--x:42%;--y:77%;--ax:51%;--ay:45%;--aw:37%;--ah:20%"><div class="blk__top"><span class="blk__ico"><svg class="ico"><use href="#i-wallet"/></svg></span><span class="blk__lbl">Finance</span></div><div class="blk__bars"><i style="--bh:30%"></i><i style="--bh:55%"></i><i style="--bh:75%"></i><i style="--bh:60%"></i></div></div>
+        <div class="blk" aria-hidden="true" style="--k:4;--d:-.7;--c:var(--teal);--x:0%;--y:60%;--ax:12%;--ay:68%;--aw:76%;--ah:17%"><div class="blk__top"><span class="blk__ico"><svg class="ico"><use href="#i-zap"/></svg></span><span class="blk__lbl">Automation</span></div><div class="blk__bars"><i style="--bh:50%"></i><i style="--bh:50%"></i><i style="--bh:50%"></i><i style="--bh:50%"></i></div></div>
+        <div class="bulb" aria-hidden="true"><svg class="ico"><use href="#i-bulb"/></svg></div>
+        <button class="btn btn--sm btn--yellow stage__toggle" id="stageToggle" aria-pressed="false">Assemble the pieces</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+  <section class="section" aria-labelledby="pain-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Everyday business headaches</span>
+        <h2 class="h2 split" id="pain-title" data-split>Running a business is hard enough. <span class="hl">Your software shouldn't make it harder.</span></h2>
+        <p class="lede" data-reveal>Tap a headache to see how a TINKR application could help.</p>
+      </div>
+      <div class="pains" id="pains"></div>
+    </div>
+  </section>
+
+  <section class="section" id="machine" aria-labelledby="machine-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>The TINKR Machine</span>
+        <h2 class="h2 split" id="machine-title" data-split>Got a problem? <span class="hl">Feed it to the TINKR Machine.</span></h2>
+        <p class="lede" data-reveal>Tell us what's slowing your business down. We'll help you discover what could make it better.</p>
+      </div>
+      <div class="machine" data-reveal="scale">
+        <div>
+          <ol class="m-steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+          <div id="mPanel" aria-live="polite"></div>
+        </div>
+        <div class="m-vis" id="mVis" data-phase="idle" aria-hidden="true">
+          <div class="m-feed" id="mFeed"></div>
+          <div class="m-core" id="mCore"></div>
+          <div class="m-label" id="mLabel">Waiting for a problem</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-navy dotgrid" aria-labelledby="trio-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Three ways to Tinkr</span>
+        <h2 class="h2 split" id="trio-title" data-split>Find it. Build it. <span class="hl">Experience it.</span></h2>
+        <p class="lede" data-reveal>Every custom app we build makes the next one easier. Where intellectual-property rights permit, reusable pieces become ready-made apps that can help other businesses too.</p>
+      </div>
+      <div class="trio">
+        <a class="offer" href="#store" data-reveal style="--i:0">
+          <div class="offer__art" style="--bg:linear-gradient(160deg,#D5F5F6,#EEFAFB)"><svg viewBox="0 0 400 250" role="img" aria-label="Illustration of an app marketplace window with app tiles">
+  <rect x="36" y="26" width="328" height="210" rx="18" fill="#fff" filter="drop-shadow(0 12px 22px rgba(11,32,60,.12))"/>
+  <circle cx="58" cy="46" r="4.5" fill="#FF6B6B"/><circle cx="72" cy="46" r="4.5" fill="#FFB900"/><circle cx="86" cy="46" r="4.5" fill="#10BFC5"/>
+  <rect x="110" y="37" width="180" height="18" rx="9" fill="#F1F5F9"/><circle cx="123" cy="46" r="4" fill="none" stroke="#94A3B8" stroke-width="2"/><rect x="134" y="43" width="70" height="6" rx="3" fill="#CBD5E1"/>
+  <g>
+    <rect x="58" y="74" width="88" height="68" rx="12" fill="#E3F8F9"/><rect x="70" y="86" width="26" height="26" rx="8" fill="#10BFC5"/><rect x="70" y="120" width="56" height="6" rx="3" fill="#0B203C" opacity=".75"/><rect x="70" y="130" width="38" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="156" y="74" width="88" height="68" rx="12" fill="#FFF4D6"/><rect x="168" y="86" width="26" height="26" rx="8" fill="#FFB900"/><rect x="168" y="120" width="56" height="6" rx="3" fill="#0B203C" opacity=".75"/><rect x="168" y="130" width="38" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="58" y="152" width="88" height="68" rx="12" fill="#FFF4D6"/><rect x="70" y="164" width="26" height="26" rx="8" fill="#FFD666"/><rect x="70" y="198" width="56" height="6" rx="3" fill="#0B203C" opacity=".75"/><rect x="70" y="208" width="38" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="156" y="152" width="88" height="68" rx="12" fill="#E3F8F9"/><rect x="168" y="164" width="26" height="26" rx="8" fill="#9BE7EA"/><rect x="168" y="198" width="56" height="6" rx="3" fill="#0B203C" opacity=".75"/><rect x="168" y="208" width="38" height="5" rx="2.5" fill="#94A3B8"/>
+  </g>
+  <g class="art-move float"><rect x="256" y="68" width="96" height="152" rx="14" fill="#0B203C"/><rect x="270" y="84" width="34" height="34" rx="10" fill="#10BFC5"/><path d="M279 101l5 5 9-10" stroke="#0B203C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="270" y="128" width="66" height="7" rx="3.5" fill="#fff"/><rect x="270" y="142" width="50" height="5" rx="2.5" fill="#fff" opacity=".4"/><rect x="270" y="152" width="58" height="5" rx="2.5" fill="#fff" opacity=".4"/><rect x="270" y="190" width="68" height="20" rx="10" fill="#FFB900"/><rect x="283" y="197" width="42" height="6" rx="3" fill="#0B203C"/></g>
+  <g class="float d2"><path d="M318 196l0 26 7-7 6 12 5-2-6-12 10 0z" fill="#fff" stroke="#0B203C" stroke-width="2.5" stroke-linejoin="round"/></g>
+</svg></div>
+          <span class="eyebrow no-dot">01 · TINKR Store</span>
+          <h3>Ready-made apps you can make your own.</h3>
+          <p>Browse reusable AI-powered applications, then customize the one that fits.</p>
+          <span class="link-arrow">Explore Apps <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="offer" href="#studio" data-reveal style="--i:1">
+          <div class="offer__art" style="--bg:linear-gradient(160deg,#FFEDBF,#FFF8E6)"><svg viewBox="0 0 400 250" role="img" aria-label="Illustration of an app being assembled from building blocks on a laptop">
+  <rect x="96" y="54" width="208" height="134" rx="12" fill="#0B203C"/>
+  <rect x="106" y="64" width="188" height="114" rx="6" fill="#fff"/>
+  <rect x="116" y="74" width="168" height="14" rx="5" fill="#F1F5F9"/><circle cx="125" cy="81" r="3" fill="#FF6B6B"/><circle cx="135" cy="81" r="3" fill="#FFB900"/><circle cx="145" cy="81" r="3" fill="#10BFC5"/>
+  <rect x="116" y="96" width="80" height="34" rx="7" fill="#E3F8F9" stroke="#10BFC5" stroke-opacity=".5"/>
+  <rect x="204" y="96" width="80" height="34" rx="7" fill="#E3F8F9" stroke="#10BFC5" stroke-opacity=".5"/>
+  <rect x="116" y="138" width="168" height="30" rx="7" fill="none" stroke="#FFB900" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M70 188h260l-14 16H84z" fill="#1B3F70"/><rect x="176" y="190" width="48" height="5" rx="2.5" fill="#0B203C"/>
+  <g class="art-move float"><rect x="150" y="10" width="100" height="30" rx="8" fill="#FFB900" filter="drop-shadow(0 8px 10px rgba(11,32,60,.18))"/><rect x="164" y="21" width="44" height="8" rx="4" fill="#0B203C" opacity=".8"/><path d="M200 44v86" stroke="#FFB900" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/></g>
+  <g class="art-move r float d2"><rect x="318" y="72" width="44" height="44" rx="12" fill="#10BFC5" filter="drop-shadow(0 8px 10px rgba(11,32,60,.18))"/><path d="M332 94h16M340 86v16" stroke="#0B203C" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="float d3"><rect x="34" y="96" width="44" height="44" rx="12" fill="#fff" filter="drop-shadow(0 8px 10px rgba(11,32,60,.14))"/><path d="M48 112l-5 6 5 6M64 112l5 6-5 6M59 109l-6 18" stroke="#0B203C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="float"><path d="M330 150a14 14 0 1 0 0 1" fill="none"/><circle cx="340" cy="164" r="13" fill="#0B203C"/><circle cx="340" cy="164" r="5" fill="#FFB900"/></g>
+</svg></div>
+          <span class="eyebrow no-dot">02 · TINKR Studio</span>
+          <h3>Custom apps for problems only you have.</h3>
+          <p>Bring us the business problem. We'll turn it into a practical application.</p>
+          <span class="link-arrow">Build with Studio <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="offer" href="#space" data-reveal style="--i:2">
+          <div class="offer__art" style="--bg:linear-gradient(170deg,#12305A,#0B203C)"><span class="badge">Coming Soon</span><svg viewBox="0 0 400 250" role="img" aria-label="Conceptual illustration of an AI experience showroom with display stations and pendant lights">
+  <defs><radialGradient id="ofl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB900" stop-opacity=".45"/><stop offset="1" stop-color="#FFB900" stop-opacity="0"/></radialGradient><radialGradient id="oft" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#10BFC5" stop-opacity=".45"/><stop offset="1" stop-color="#10BFC5" stop-opacity="0"/></radialGradient></defs>
+  <rect y="178" width="400" height="72" fill="#1B3F70" opacity=".55"/>
+  <g stroke="#fff" stroke-opacity=".08"><path d="M200 178 40 250M200 178 360 250M200 178 140 250M200 178 260 250"/></g>
+  <g stroke="#fff" stroke-opacity=".3"><path d="M110 0v46M290 0v46"/></g>
+  <ellipse class="glow" cx="110" cy="80" rx="60" ry="34" fill="url(#ofl)"/><ellipse class="glow" cx="290" cy="80" rx="60" ry="34" fill="url(#ofl)" style="animation-delay:-1.5s"/>
+  <path d="M98 46h24l6 10H92z" fill="#FFB900"/><path d="M278 46h24l6 10h-36z" fill="#FFB900"/>
+  <ellipse cx="200" cy="214" rx="90" ry="12" fill="url(#oft)"/>
+  <g class="art-move"><rect x="150" y="120" width="100" height="80" rx="10" fill="#1B3F70"/><rect x="140" y="80" width="120" height="70" rx="10" fill="#0B203C" stroke="#10BFC5" stroke-opacity=".6"/><rect x="152" y="92" width="40" height="24" rx="5" fill="#10BFC5"/><rect x="198" y="92" width="50" height="24" rx="5" fill="#fff" opacity=".85"/><rect x="152" y="124" width="96" height="7" rx="3.5" fill="#fff" opacity=".3"/><rect x="152" y="136" width="64" height="7" rx="3.5" fill="#fff" opacity=".18"/></g>
+  <g><rect x="44" y="132" width="56" height="66" rx="8" fill="#1B3F70"/><rect x="36" y="104" width="72" height="48" rx="8" fill="#0B203C" stroke="#FFB900" stroke-opacity=".6"/><rect x="46" y="114" width="20" height="28" rx="4" fill="#FFB900"/><rect x="70" y="122" width="28" height="20" rx="4" fill="#10BFC5"/></g>
+  <g><rect x="300" y="132" width="56" height="66" rx="8" fill="#1B3F70"/><rect x="292" y="104" width="72" height="48" rx="8" fill="#0B203C" stroke="#10BFC5" stroke-opacity=".6"/><rect x="302" y="114" width="52" height="8" rx="4" fill="#fff" opacity=".8"/><rect x="302" y="128" width="36" height="14" rx="4" fill="#10BFC5"/></g>
+  <g fill="#fff" opacity=".22"><circle cx="122" cy="196" r="8"/><rect x="114" y="206" width="16" height="20" rx="7"/><circle cx="282" cy="200" r="8"/><rect x="274" y="210" width="16" height="20" rx="7"/></g>
+</svg></div>
+          <span class="eyebrow no-dot">03 · TINKR Space</span>
+          <h3>An AI Experience Center you can walk into.</h3>
+          <p>A planned physical space to try applications and talk through ideas.</p>
+          <span class="link-arrow">Register interest <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="peek-title">
+    <div class="wrap">
+      <div class="sec-head" style="max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem">
+        <div style="display:grid;gap:1rem;max-width:720px">
+          <span class="eyebrow" data-reveal>From the TINKR Store</span>
+          <h2 class="h2 split" id="peek-title" data-split>Meet your new <span class="hl">business superpowers.</span></h2>
+        </div>
+        <a class="btn btn--ghost" href="#store" data-reveal>See all apps <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="apps apps--three" id="peekApps"></div>
+    </div>
+  </section>
+
+  <section class="section closing on-navy dotgrid" aria-labelledby="close-title">
+    <div class="closing__blocks" aria-hidden="true">
+      <i style="--n:0;right:8%;top:14%;width:72px;height:72px;background:var(--teal)"></i>
+      <i style="--n:1;right:20%;top:52%;width:44px;height:44px;background:var(--yellow);border-radius:50%"></i>
+      <i style="--n:2;right:5%;bottom:16%;width:110px;height:56px;background:var(--navy-3)"></i>
+      <i style="--n:3;right:30%;top:20%;width:28px;height:28px;background:#fff;opacity:.5"></i>
+    </div>
+    <div class="wrap closing__in">
+      <span class="eyebrow" data-reveal>Let's make something</span>
+      <h2 class="display split" id="close-title" data-split>You bring the what if. <span class="hl">We'll bring the how.</span></h2>
+      <p class="lede" data-reveal>Big challenge, small annoyance, or a wild idea you've been thinking about? We'd love to hear it.</p>
+      <div class="hero__ctas" data-reveal>
+        <button class="btn btn--teal" data-enquire="general">Let's Tinkr <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn--ghost" href="#store">Explore Apps</a>
+      </div>
+      <p data-reveal class="muted">Or write to us directly: <a href="mailto:info@tinkrspace.com" style="color:var(--teal);font-weight:600;text-decoration:none">info@tinkrspace.com</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== STORE ===================== -->
+<div data-view="store" hidden>
+  <section class="page-hero dotgrid">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:2rem">
+        <span class="eyebrow" data-reveal>TINKR Store</span>
+        <h1 class="display split" data-split>Meet your new <span class="hl">business superpowers.</span></h1>
+        <p class="lede" data-reveal>Explore clever applications designed to solve real business problems. Find one you love, then make it yours.</p>
+      </div>
+      <div class="store-bar" data-reveal>
+        <label class="search"><span class="sr-only">Search applications</span><svg class="ico"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search apps, e.g. quotations, stock, payments" autocomplete="off"></label>
+        <div class="filters">
+          <div class="filters__row" role="group" aria-label="Filter by industry"><span class="filters__lbl">Industry</span><div class="chips" style="flex-wrap:nowrap" id="fInd"></div></div>
+          <div class="filters__row" role="group" aria-label="Filter by business function"><span class="filters__lbl">Function</span><div class="chips" style="flex-wrap:nowrap" id="fFn"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="apps" id="storeApps"></div>
+      <p class="note" style="margin-top:1.5rem">All applications shown are concepts in development. Features, integrations and availability will be confirmed before any project begins.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== APP DETAIL ===================== -->
+<div data-view="app" hidden><section class="page-hero" style="padding-bottom:5rem"><div class="wrap" id="appDetail"></div></section></div>
+
+<!-- ===================== STUDIO ===================== -->
+<div data-view="studio" hidden>
+  <section class="page-hero dotgrid">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>TINKR Studio</span>
+        <h1 class="display split" data-split>Your business is unique. <span class="hl">Your app should be too.</span></h1>
+        <p class="lede" data-reveal>Start with an existing TINKR application and shape it around how you work, or commission something completely new.</p>
+      </div>
+      <div class="paths">
+        <a class="path" href="#store" data-reveal style="--i:0"><span class="path__ico" style="--c:var(--teal)"><svg class="ico"><use href="#i-store"/></svg></span><h3 class="h3">Start from a TINKR app</h3><p class="muted">Pick a Store application that's close to what you need. We customize workflows, branding and integrations, so you're not paying to rebuild what already exists.</p><span class="link-arrow">Browse the Store <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+        <a class="path" href="#studio-form" data-reveal style="--i:1"><span class="path__ico" style="--c:var(--yellow)"><svg class="ico"><use href="#i-wand"/></svg></span><h3 class="h3">Commission something new</h3><p class="muted">Have a problem no off-the-shelf tool solves? Tell us about it. We'll explore, prototype and build an application around it.</p><span class="link-arrow">Start a project <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="journey on-navy" data-reveal="scale">
+        <div class="sec-head" style="margin-bottom:1.75rem">
+          <span class="eyebrow">The Studio journey</span>
+          <h2 class="h2">Think → Explore → Prototype → <span class="hl">Build → Launch → Improve</span></h2>
+        </div>
+        <div class="j-tabs" role="tablist" aria-label="Development stages" id="jTabs"></div>
+        <div class="j-bar" aria-hidden="true"><i id="jBar" style="--p:16%"></i></div>
+        <div id="jPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reuse">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow" data-reveal>Built from reusable parts</span>
+        <h2 class="h2 split" data-split>Don't pay to reinvent <span class="hl">the wheel.</span></h2>
+        <p class="lede" data-reveal>Most business apps share common foundations: sign-in, notifications, dashboards, document handling. We build these once, test them well, and reuse them, so your budget goes into the part that's unique to you.</p>
+        <div class="legend" data-reveal><span>Shared, proven components</span><span class="u">Built for your business</span></div>
+      </div>
+      <div class="reuse__vis" data-reveal-group>
+        <div class="rapp"><i style="--d:0"></i><i style="--d:1"></i><i class="u" style="--d:2"></i><i style="--d:3"></i><small>Clinic app</small></div>
+        <div class="rapp"><i style="--d:1"></i><i class="u" style="--d:2"></i><i class="u" style="--d:3"></i><i style="--d:4"></i><small>Distributor app</small></div>
+        <div class="rapp"><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i class="u" style="--d:5"></i><small>Retail app</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="studio-form" style="padding-top:0">
+    <div class="wrap form-wrap">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow" data-reveal>Custom project enquiry</span>
+        <h2 class="h2 split" data-split>Let's build <span class="hl">your idea.</span></h2>
+        <p class="lede" data-reveal>Tell us the problem in your own words. No technical language needed. Scope, timeline and pricing are always agreed with you before any work begins.</p>
+      </div>
+      <div id="studioFormHost" data-reveal></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SPACE ===================== -->
+<div data-view="space" hidden>
+  <section class="page-hero dotgrid">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="badge" data-reveal>Coming Soon</span>
+        <h1 class="display split" data-split>AI you can actually <span class="hl">walk into.</span></h1>
+        <p class="lede" data-reveal>Technology makes more sense when you can experience it. TINKR Space brings working applications, real business conversations, and hands-on discovery together.</p>
+        <div data-reveal><a class="btn" href="#space-form">Register Interest <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <figure class="space-art" data-reveal="scale" style="margin:0">
+        <svg viewBox="0 0 1200 560" role="img" aria-label="Conceptual illustration of a bright showroom with three interactive display stations and pendant lights">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12305A"/><stop offset="1" stop-color="#0B203C"/></linearGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3F70"/><stop offset="1" stop-color="#0B203C"/></linearGradient>
+            <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB900" stop-opacity=".35"/><stop offset="1" stop-color="#FFB900" stop-opacity="0"/></radialGradient>
+            <radialGradient id="tpool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#10BFC5" stop-opacity=".35"/><stop offset="1" stop-color="#10BFC5" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1200" height="400" fill="url(#wall)"/>
+          <rect y="400" width="1200" height="160" fill="url(#floor)"/>
+          <g opacity=".12" stroke="#fff"><path d="M0 400 L1200 400"/><path d="M600 400 L100 560 M600 400 L1100 560 M600 400 L350 560 M600 400 L850 560"/></g>
+          <!-- wall graphic -->
+          <g opacity=".9"><rect x="520" y="70" width="40" height="40" rx="10" fill="#10BFC5"/><rect x="568" y="70" width="40" height="40" rx="10" fill="#fff" opacity=".85"/><rect x="520" y="118" width="40" height="40" rx="10" fill="#fff" opacity=".85"/><circle cx="588" cy="138" r="20" fill="#FFB900"/><text x="640" y="125" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="30" letter-spacing="6">SPACE</text></g>
+          <!-- pendant lamps -->
+          <g stroke="#fff" stroke-opacity=".3"><line x1="260" y1="0" x2="260" y2="150"/><line x1="600" y1="0" x2="600" y2="40"/><line x1="940" y1="0" x2="940" y2="150"/></g>
+          <ellipse class="lamp" cx="260" cy="210" rx="160" ry="90" fill="url(#pool)"/><ellipse class="lamp" cx="940" cy="210" rx="160" ry="90" fill="url(#pool)" style="animation-delay:-1.6s"/>
+          <path d="M240 150 h40 l10 18 h-60z" fill="#FFB900"/><path d="M920 150 h40 l10 18 h-60z" fill="#FFB900"/>
+          <!-- stations -->
+          <g>
+            <ellipse cx="260" cy="470" rx="150" ry="22" fill="url(#tpool)"/>
+            <rect x="200" y="300" width="120" height="170" rx="14" fill="#1B3F70"/>
+            <rect x="160" y="230" width="200" height="130" rx="16" fill="#0B203C" stroke="#10BFC5" stroke-opacity=".5"/>
+            <g class="scr" style="--n:0"><rect x="178" y="250" width="70" height="40" rx="8" fill="#10BFC5"/><rect x="256" y="250" width="86" height="40" rx="8" fill="#fff" opacity=".85"/><rect x="178" y="298" width="164" height="12" rx="6" fill="#fff" opacity=".35"/><rect x="178" y="318" width="110" height="12" rx="6" fill="#fff" opacity=".2"/></g>
+          </g>
+          <g>
+            <ellipse cx="600" cy="490" rx="190" ry="26" fill="url(#tpool)"/>
+            <rect x="460" y="340" width="280" height="150" rx="18" fill="#1B3F70"/>
+            <rect x="480" y="320" width="240" height="30" rx="10" fill="#10BFC5"/>
+            <g class="scr" style="--n:1"><rect x="500" y="370" width="60" height="60" rx="14" fill="#FFB900"/><rect x="570" y="370" width="130" height="16" rx="8" fill="#fff" opacity=".7"/><rect x="570" y="396" width="90" height="12" rx="6" fill="#fff" opacity=".35"/></g>
+            <circle cx="430" cy="470" r="16" fill="#fff" opacity=".2"/><rect x="418" y="486" width="24" height="10" rx="5" fill="#fff" opacity=".2"/>
+            <circle cx="770" cy="470" r="16" fill="#fff" opacity=".2"/><rect x="758" y="486" width="24" height="10" rx="5" fill="#fff" opacity=".2"/>
+          </g>
+          <g>
+            <ellipse cx="940" cy="470" rx="150" ry="22" fill="url(#tpool)"/>
+            <rect x="880" y="300" width="120" height="170" rx="14" fill="#1B3F70"/>
+            <rect x="840" y="230" width="200" height="130" rx="16" fill="#0B203C" stroke="#FFB900" stroke-opacity=".6"/>
+            <g class="scr" style="--n:2"><rect x="858" y="250" width="164" height="18" rx="9" fill="#fff" opacity=".8"/><rect x="858" y="278" width="46" height="62" rx="8" fill="#10BFC5"/><rect x="912" y="296" width="46" height="44" rx="8" fill="#FFB900"/><rect x="966" y="314" width="46" height="26" rx="8" fill="#fff" opacity=".6"/></g>
+          </g>
+        </svg>
+        <figcaption>Conceptual illustration. Design not final.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-reveal>Three experiences</span><h2 class="h2 split" data-split>Explore. Discover. <span class="hl">Create.</span></h2></div>
+      <div class="exp">
+        <article data-reveal style="--i:0"><span class="n">01</span><h3>Explore</h3><p class="muted">Experience practical AI-powered business applications, hands-on and at your own pace.</p></article>
+        <article data-reveal style="--i:1"><span class="n">02</span><h3>Discover</h3><p class="muted">Discuss everyday operational challenges and the opportunities hiding inside them.</p></article>
+        <article data-reveal style="--i:2"><span class="n">03</span><h3>Create</h3><p class="muted">Explore how solutions can be customized around the way your business works.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="space-form" style="padding-top:0">
+    <div class="wrap form-wrap">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow" data-reveal>Register interest</span>
+        <h2 class="h2 split" data-split>Be first <span class="hl">through the door.</span></h2>
+        <p class="lede" data-reveal>TINKR Space is still being planned. We haven't confirmed a location or opening date yet. Leave your details and we'll share updates as plans take shape.</p>
+      </div>
+      <div id="spaceFormHost" data-reveal></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<div data-view="how-it-works" hidden>
+  <section class="page-hero dotgrid">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>How TINKR works</span>
+        <h1 class="display split" data-split>From "What if?" to <span class="hl">"It's working!"</span></h1>
+        <p class="lede" data-reveal>Five clear steps. No jargon, no surprises.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap" style="max-width:860px">
+      <ol class="timeline" id="timeline">
+        <li class="tstep" data-n="1" data-reveal><h3>Tell us your challenge.</h3><p class="muted">Explain the business problem in plain words: what's slow, what's frustrating, what you wish just worked.</p></li>
+        <li class="tstep" data-n="2" data-reveal><h3>Explore possibilities.</h3><p class="muted">Together we look at whether an existing TINKR app fits, or what a new solution could look like.</p></li>
+        <li class="tstep" data-n="3" data-reveal><h3>Make it yours.</h3><p class="muted">Customize workflows, branding and integrations so the app fits how your team already works.</p></li>
+        <li class="tstep" data-n="4" data-reveal><h3>Bring it to life.</h3><p class="muted">We build, test and deploy, checking in with you along the way.</p></li>
+        <li class="tstep" data-n="5" data-reveal><h3>Keep getting better.</h3><p class="muted">Receive support and evolve the application as your business grows.</p></li>
+      </ol>
+      <div class="callout" data-reveal style="margin-top:2.5rem"><svg class="ico"><use href="#i-alert"/></svg><p><strong>No surprises.</strong> Project scope, timelines, pricing and support terms are agreed with you before any implementation begins.</p></div>
+      <div class="hero__ctas" data-reveal style="margin-top:2rem"><a class="btn" href="#machine">Tell Us Your Problem <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn btn--ghost" href="#store">Explore Apps</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div data-view="about" hidden>
+  <section class="page-hero dotgrid">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>About TINKR</span>
+        <h1 class="display split" data-split>Curious minds. <span class="hl">Serious solutions.</span></h1>
+        <p class="lede" data-reveal>We play with ideas. Not with your business.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section on-navy">
+    <div class="wrap reuse">
+      <div style="display:grid;gap:1.5rem">
+        <span class="eyebrow" data-reveal>Our philosophy</span>
+        <p class="quote" data-reveal>“We believe great technology should be accessible to businesses of every size. <span>You shouldn't need a large IT department or an enormous budget to solve everyday problems with intelligent software.</span>”</p>
+      </div>
+      <div class="globe" data-reveal="scale" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs><clipPath id="gc"><circle cx="200" cy="200" r="170"/></clipPath></defs>
+          <circle cx="200" cy="200" r="170" fill="#12305A" stroke="rgba(255,255,255,.15)"/>
+          <g clip-path="url(#gc)" stroke="rgba(255,255,255,.12)" fill="none">
+            <ellipse cx="200" cy="200" rx="60" ry="170"/><ellipse cx="200" cy="200" rx="120" ry="170"/><ellipse cx="200" cy="200" rx="165" ry="170"/>
+            <path d="M30 140h340M30 200h340M30 260h340M50 90h300M50 310h300"/>
+          </g>
+          <g fill="none" stroke-width="2">
+            <path class="arc" d="M238 236 Q 170 120 90 150" stroke="#10BFC5"/>
+            <path class="arc" d="M238 236 Q 300 120 330 170" stroke="#FFB900"/>
+            <path class="arc" d="M238 236 Q 200 300 120 290" stroke="#10BFC5"/>
+          </g>
+          <circle class="ring" cx="238" cy="236" r="8" fill="none" stroke="#FFB900" stroke-width="2"/>
+          <circle class="ring" cx="238" cy="236" r="8" fill="none" stroke="#FFB900" stroke-width="2"/>
+          <circle class="ring" cx="238" cy="236" r="8" fill="none" stroke="#FFB900" stroke-width="2"/>
+          <circle cx="238" cy="236" r="7" fill="#FFB900"/>
+          <rect x="250" y="246" width="96" height="28" rx="14" fill="#fff"/><text x="298" y="265" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0B203C">Madurai, India</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-reveal>What drives us</span><h2 class="h2 split" data-split>Local roots. <span class="hl">Global ambition.</span></h2></div>
+      <div class="principles">
+        <article data-reveal style="--i:0"><span class="path__ico" style="--c:var(--yellow)"><svg class="ico"><use href="#i-pin"/></svg></span><h3 class="h3">From Madurai, for the world</h3><p class="muted">TINKR is an independent technology company starting in Madurai, India, with the ambition to serve businesses far beyond it.</p></article>
+        <article data-reveal style="--i:1"><span class="path__ico" style="--c:var(--teal)"><svg class="ico"><use href="#i-bulb"/></svg></span><h3 class="h3">Practical innovation</h3><p class="muted">We get excited about ideas, but we judge them by one thing: does this make running your business easier?</p></article>
+        <article data-reveal style="--i:2"><span class="path__ico" style="--c:#9BE7EA"><svg class="ico"><use href="#i-layers"/></svg></span><h3 class="h3">Reusable by design</h3><p class="muted">Every solution we build adds to a library of proven components, so the next business gets there faster.</p></article>
+      </div>
+      <div class="hero__ctas" data-reveal style="margin-top:3rem"><button class="btn" data-enquire="general">Let's Tinkr <svg class="ico"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </section>
+</div>
+<div data-view="terms" hidden>
+  <section class="page-hero"><div class="wrap legal">
+    <span class="eyebrow">Legal</span>
+    <h1 class="h2" style="margin:1rem 0 .6rem">Terms &amp; Conditions</h1>
+    <p class="legal__meta">Last updated: <span class="js-date"></span></p>
+    <div style="margin-top:2rem"><div class="legal__draft" role="note"><svg class="ico"><use href="#i-alert"/></svg><p><strong>Draft for review.</strong> This is a starting template written for TINKR's website. It has not been reviewed by a lawyer and must be checked against applicable law (including India's Digital Personal Data Protection Act, 2023) before launch.</p></div></div>
+    <h2>1. About these terms</h2><p>These terms apply to your use of the TINKR website, including the TINKR Store catalog, the TINKR Machine and our enquiry forms. By using the website you agree to them. If you don't agree, please don't use the website.</p>
+    <h2>2. Information on this website</h2><p>Applications shown in the TINKR Store are concepts unless clearly marked otherwise. Descriptions, features, workflows and integrations are illustrative and may change. Nothing on this website is an offer to supply a product or service.</p><p>Recommendations from the TINKR Machine are generated by simple rules that compare your answers with our catalog. They are suggestions only, not professional advice.</p>
+    <h2>3. Projects and services</h2><p>Any custom development, customization, support or other service is governed by a separate written agreement. Scope, timelines, pricing, intellectual-property ownership and support terms are agreed in writing before work begins.</p>
+    <h2>4. Enquiries</h2><p>When you send an enquiry you agree to provide accurate information and not to submit anything unlawful, harmful, or confidential that you're not entitled to share. Please don't send passwords, bank details or government ID numbers through our forms.</p>
+    <h2>5. Acceptable use</h2><p>You agree not to:</p><ul><li>misuse the website, attempt to gain unauthorized access, or interfere with its operation;</li><li>submit spam or automated enquiries;</li><li>copy or reuse website content, designs or the TINKR brand without permission.</li></ul>
+    <h2>6. Intellectual property</h2><p>The TINKR name, logo, website design and content belong to TINKR or its licensors. You may view and share pages for personal or internal business purposes.</p>
+    <h2>7. Third-party links and tools</h2><p>The website may refer to third-party products or services, for example as potential integrations. We aren't responsible for their content, availability or terms.</p>
+    <h2>8. Liability</h2><p>The website is provided "as is". To the extent permitted by law, TINKR is not liable for any loss arising from use of the website or reliance on its content.</p>
+    <h2>9. Changes</h2><p>We may update these terms from time to time. The date at the top shows when they last changed.</p>
+    <h2>10. Governing law</h2><p>These terms are governed by the laws of India. <em>[Confirm jurisdiction and courts with your legal adviser.]</em></p>
+    <h2>11. Contact</h2><p>Questions about these terms? Email us at <a href="mailto:info@tinkrspace.com" style="color:var(--teal-ink);font-weight:600">info@tinkrspace.com</a>.</p>
+  </div></section>
+</div>
+<div data-view="privacy" hidden>
+  <section class="page-hero"><div class="wrap legal">
+    <span class="eyebrow">Legal</span>
+    <h1 class="h2" style="margin:1rem 0 .6rem">Privacy Policy</h1>
+    <p class="legal__meta">Last updated: <span class="js-date"></span></p>
+    <div style="margin-top:2rem"><div class="legal__draft" role="note"><svg class="ico"><use href="#i-alert"/></svg><p><strong>Draft for review.</strong> This is a starting template written for TINKR's website. It has not been reviewed by a lawyer and must be checked against applicable law (including India's Digital Personal Data Protection Act, 2023) before launch.</p></div></div>
+    <h2>1. Our approach</h2><p>We collect only what we need to respond to you, and we don't sell your personal information.</p>
+    <h2>2. What we collect</h2><p>Our website forms prepare an email to info@tinkrspace.com in your own email app. The website itself doesn't store what you type. When you send that email, we receive the details you included:</p><ul><li>name, business name and an email address or phone number;</li><li>your industry and a description of your business problem;</li><li>optional details such as project timeline, budget range, city or interests;</li><li>your consent choices, including whether you'd like marketing updates.</li></ul><p>The TINKR Machine works in your browser. What you type there is not stored unless you choose to send an enquiry.</p>
+    <h2>3. How we use it</h2><ul><li>to reply to your enquiry, arrange demos and discuss projects;</li><li>to send updates about TINKR Space or our apps, only if you opted in;</li><li>to keep the website secure and prevent spam.</li></ul>
+    <h2>4. Analytics</h2><p>We aim to use privacy-conscious analytics that measure page views and key actions (for example, a demo request) without building advertising profiles. <em>[Name the analytics provider used at launch.]</em></p>
+    <h2>5. Sharing</h2><p>We share information only with service providers who help us run the website and store enquiries (for example, hosting and database providers), and only as needed. We may disclose information if required by law.</p>
+    <h2>6. Retention</h2><p>We keep enquiry information only as long as needed to respond and for related follow-up, then delete or anonymize it. <em>[Set a retention period, e.g. 24 months.]</em></p>
+    <h2>7. Your choices and rights</h2><p>You can ask us to access, correct or delete your information, and withdraw marketing consent at any time. Withdrawing consent doesn't affect processing already carried out.</p>
+    <h2>8. Security</h2><p>We use reasonable technical and organizational measures to protect your information, including restricted access to enquiry data.</p>
+    <h2>9. Changes</h2><p>We may update this policy. The date at the top shows when it last changed.</p>
+    <h2>10. Contact</h2><p>For privacy questions or requests, email <a href="mailto:info@tinkrspace.com" style="color:var(--teal-ink);font-weight:600">info@tinkrspace.com</a>. <em>[Add a dedicated privacy contact / grievance officer before launch.]</em></p>
+  </div></section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a href="#home" aria-label="TINKR home"><img src="logo.webp" alt="TINKR — Think. Tinkr. Transform." width="720" height="346" loading="lazy"></a>
+        <p>Clever AI-powered applications for businesses of every size. Starting in Madurai, India.</p>
+        <a class="footer__mail" href="mailto:info@tinkrspace.com"><svg class="ico"><use href="#i-mail"/></svg>info@tinkrspace.com</a>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="#store">Explore Apps</a></li><li><a href="#studio">TINKR Studio</a></li><li><a href="#space">TINKR Space</a></li></ul></nav>
+      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="#how-it-works">How It Works</a></li><li><a href="#about">About</a></li><li><a href="mailto:info@tinkrspace.com">Contact us</a></li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="#terms">Terms &amp; Conditions</a></li><li><a href="#privacy">Privacy Policy</a></li></ul></nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="yr"></span> TINKR. All rights reserved.</span>
+      <span class="footer__legal"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+  <button class="modal__x" aria-label="Close" data-close><svg class="ico"><use href="#i-x"/></svg></button>
+  <div id="modalBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const ico = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------------------------------------------------
+   Privacy-conscious analytics hook: no third parties, no PII.
+   Swap the body for your analytics provider later.
+--------------------------------------------------------- */
+const track = (event, props = {}) => {
+  (window.tinkrEvents = window.tinkrEvents || []).push({ event, props, t: Date.now() });
+  document.dispatchEvent(new CustomEvent('tinkr:track', { detail: { event, props } }));
+};
+
+/* ---------------------------------------------------------
+   CATALOG DATA (structured; mirrors future `apps`,
+   `industries`, `app_categories` tables)
+--------------------------------------------------------- */
+const INDUSTRIES = [
+  { id:'retail', name:'Retail', eg:'walk-in, phone and WhatsApp customers' },
+  { id:'manufacturing', name:'Manufacturing', eg:'dealers, orders and production schedules' },
+  { id:'distribution', name:'Distribution & Wholesale', eg:'large catalogs, dealers and credit customers' },
+  { id:'healthcare', name:'Clinics & Healthcare', eg:'patient enquiries and appointments' },
+  { id:'services', name:'Professional Services', eg:'client enquiries, proposals and invoices' },
+  { id:'hospitality', name:'Hospitality & Food', eg:'bookings, suppliers and busy front desks' },
+];
+const FUNCTIONS = [
+  { id:'sales', name:'Sales' }, { id:'service', name:'Customer Service' },
+  { id:'operations', name:'Operations' }, { id:'finance', name:'Finance' }, { id:'admin', name:'Admin & Paperwork' },
+];
+const ALL_IND = INDUSTRIES.map(i => i.id);
+const APPS = [
+  { id:'lead-assistant', name:'AI Lead Assistant', icon:'inbox', c:'var(--teal)', bg:'linear-gradient(135deg,#BFF0F2,#E3F8F9)', status:'Concept',
+    short:'Capture enquiries, organize leads, and support follow-up workflows.',
+    problem:'Enquiries arrive through calls, WhatsApp, email and walk-ins. Some get noted down, some get forgotten, and nobody is quite sure who followed up.',
+    audience:'Owners and sales teams at small businesses who get enquiries from several channels and want none of them to slip through.',
+    caps:['Collect enquiries from multiple channels into one list','Organize leads by status, source and priority','Suggest draft follow-up messages for review','Remind your team when a lead has gone quiet'],
+    flow:['An enquiry comes in','It’s captured and tagged automatically','Your team sees it in one place','A follow-up reminder is scheduled','The lead moves forward or closes'],
+    custom:['Your lead stages and terminology','Who gets notified, and when','Message tone and templates','Your branding'],
+    integ:['WhatsApp Business','Email inboxes','Website forms','Google Sheets','Existing CRM tools'],
+    industries:ALL_IND, fns:['sales','service'], kw:['enquir','inquir','lead','follow','customer','missed','whatsapp','call back','prospect','sales'] },
+  { id:'quotation-builder', name:'Smart Quotation Builder', icon:'doc', c:'var(--yellow)', bg:'linear-gradient(135deg,#FFE6A3,#FFF4D6)', status:'Concept',
+    short:'Generate draft quotations using configured templates and pricing rules.',
+    problem:'Preparing quotations means copying old documents, checking price lists and recalculating totals, often late in the evening.',
+    audience:'Businesses that send frequent, structured quotations: distributors, manufacturers, contractors and service firms.',
+    caps:['Draft quotations from your templates','Apply your pricing rules, discounts and taxes','Keep quotation versions organized','Human review before anything is sent'],
+    flow:['Pick the customer and items','Pricing rules are applied','A draft quotation is generated','You review and adjust','Send it as a branded PDF'],
+    custom:['Quotation templates and layout','Pricing, discount and tax rules','Approval steps','Your branding and terms'],
+    integ:['Spreadsheets of price lists','Accounting software','Email','WhatsApp Business'],
+    industries:['manufacturing','distribution','services','retail'], fns:['sales','admin'], kw:['quot','estimate','proposal','pricing','price list','tender','invoice draft'] },
+  { id:'inventory-copilot', name:'Inventory Copilot', icon:'box', c:'#9BE7EA', bg:'linear-gradient(135deg,#C9F3F4,#EEF9FA)', status:'Concept',
+    short:'Search inventory, monitor stock movement, and identify replenishment needs.',
+    problem:'Stock lives in spreadsheets, notebooks and people’s heads. Finding an item or knowing when to reorder takes far too long.',
+    audience:'Retailers, distributors and manufacturers who manage many items and want a clearer view of stock.',
+    caps:['Search stock in plain language','Monitor stock movement over time','Highlight items that may need replenishment','Simple summaries for owners'],
+    flow:['Stock data is connected','Ask “how many of X do we have?”','Movement is tracked','Low-stock items are flagged','You decide what to reorder'],
+    custom:['Your item categories and units','Reorder thresholds','Locations and warehouses','Who sees which reports'],
+    integ:['Spreadsheets','Billing / POS software','Accounting software','Barcode workflows'],
+    industries:['retail','manufacturing','distribution','hospitality'], fns:['operations'], kw:['stock','inventory','warehouse','reorder','replenish','item','sku','spare','parts'] },
+  { id:'ai-receptionist', name:'AI Receptionist', icon:'cal', c:'#FFD666', bg:'linear-gradient(135deg,#FFE9B0,#FFF8E6)', status:'Concept',
+    short:'Handle common enquiries and assist with appointment scheduling.',
+    problem:'The same questions get answered all day: timings, prices, availability. Meanwhile appointments get double-booked or missed.',
+    audience:'Clinics, salons, service businesses and any front desk that handles lots of repeat questions and bookings.',
+    caps:['Answer common questions from your approved information','Help customers request or schedule appointments','Hand over to a person when needed','Daily summary of conversations'],
+    flow:['A customer asks a question','Approved answers are shared','A booking slot is suggested','Your team confirms','Reminders go out'],
+    custom:['Your FAQs and approved answers','Booking rules and working hours','Languages and tone','Hand-over rules'],
+    integ:['WhatsApp Business','Website chat','Google Calendar','Existing booking tools'],
+    industries:['healthcare','services','hospitality','retail'], fns:['service'], kw:['appointment','booking','reception','schedul','front desk','faq','question','calls','phone'] },
+  { id:'document-automation', name:'Document Automation Assistant', icon:'layers', c:'var(--teal)', bg:'linear-gradient(135deg,#B9EDEF,#E8F7F8)', status:'Concept',
+    short:'Extract, organize, and process business documents with human review.',
+    problem:'Invoices, forms, delivery notes and purchase orders pile up, and someone has to type their details into another system by hand.',
+    audience:'Teams that handle a steady flow of documents and want to cut repetitive data entry.',
+    caps:['Extract key details from documents','Organize and file documents consistently','Flag missing or unusual information','A human reviews before anything is saved'],
+    flow:['Upload or forward a document','Key fields are extracted','Your team reviews and corrects','Data is saved where it belongs','Documents are filed and searchable'],
+    custom:['Document types and fields','Review and approval steps','Folder and naming rules','Where the data goes'],
+    integ:['Email','Google Drive / cloud storage','Accounting software','Spreadsheets'],
+    industries:ALL_IND, fns:['admin','operations','finance'], kw:['paper','document','form','data entry','typing','invoice','purchase order','file','scan','pdf','repetitive'] },
+  { id:'payment-followup', name:'Payment Follow-up Assistant', icon:'wallet', c:'#FFD666', bg:'linear-gradient(135deg,#FFE29A,#FFF6DD)', status:'Concept',
+    short:'Track receivables and help automate payment reminders.',
+    problem:'Chasing payments is awkward and time-consuming, and it’s easy to lose track of who owes what and since when.',
+    audience:'Businesses that sell on credit or send invoices: distributors, wholesalers, service firms and manufacturers.',
+    caps:['A clear view of outstanding payments','Polite, scheduled reminder drafts','Track promised payment dates','Summaries for owners and accounts teams'],
+    flow:['Invoices are tracked','Due dates approach','A reminder is drafted','Your team approves or it’s sent on schedule','Payments are marked as received'],
+    custom:['Reminder schedule and tone','Credit terms per customer','Escalation rules','Your branding'],
+    integ:['Accounting software','Spreadsheets','WhatsApp Business','Email'],
+    industries:['distribution','manufacturing','services','retail'], fns:['finance'], kw:['payment','receivable','overdue','due','credit','chasing','collection','outstanding','dues','reminder'] },
+];
+const appById = id => APPS.find(a => a.id === id);
+const PAINS = [
+  { q:'Missing customer enquiries?', a:'lead-assistant', s:'Bring every enquiry into one place, with reminders so follow-ups don’t depend on memory.' },
+  { q:'Spending hours preparing quotations?', a:'quotation-builder', s:'Draft quotations from your own templates and pricing rules, then review and send.' },
+  { q:'Struggling to track inventory?', a:'inventory-copilot', s:'Ask about stock in plain language and see which items may need reordering.' },
+  { q:'Buried in repetitive paperwork?', a:'document-automation', s:'Pull key details out of documents automatically, with a person checking before anything is saved.' },
+  { q:'Chasing payments?', a:'payment-followup', s:'Keep a clear view of what’s outstanding and schedule polite reminders.' },
+  { q:'Managing too many disconnected tools?', a:null, s:'TINKR Studio can connect the tools you already use into one simpler workflow, built around how you work.' },
+];
+
+/* ---------------------------------------------------------
+   UTILITIES: reveals, split headings, magnetic buttons
+--------------------------------------------------------- */
+function splitHeadings(root = document) {
+  $$('[data-split]', root).forEach(h => {
+    if (h.dataset.splitDone) return; h.dataset.splitDone = 1;
+    let wi = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(' '); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const i = document.createElement('span'); i.textContent = part; w.style.setProperty('--wi', wi++);
+            w.append(i); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(h);
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+  });
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+function observe(root = document) {
+  splitHeadings(root);
+  $$('[data-reveal],[data-split],[data-reveal-group]', root).forEach(el => { if (!el.classList.contains('is-in')) io.observe(el); });
+}
+// pointer-follow glow on buttons
+document.addEventListener('pointermove', e => {
+  const b = e.target.closest?.('.btn'); if (!b) return;
+  const r = b.getBoundingClientRect();
+  b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------------------------------------------------------
+   NAV + DRAWER
+--------------------------------------------------------- */
+const nav = $('.nav');
+addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+const drawer = $('#drawer');
+$('#burger').addEventListener('click', () => drawer.showModal());
+drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('[data-close]') || e.target.closest('a')) drawer.close(); });
+
+/* ---------------------------------------------------------
+   HERO STAGE
+--------------------------------------------------------- */
+const stage = $('#stage'), toggle = $('#stageToggle'), lines = $('.stage__lines');
+const blocks = $$('.blk', stage), bulb = $('.bulb', stage);
+lines.innerHTML = blocks.map(() => '<line/>').join('');
+const lineEls = $$('line', lines);
+function setStage(assembled) {
+  stage.dataset.state = assembled ? 'assembled' : 'scattered';
+  toggle.textContent = assembled ? 'Scatter again' : 'Assemble the pieces';
+  toggle.setAttribute('aria-pressed', assembled);
+  if (assembled) track('hero_assembled');
+}
+toggle.addEventListener('click', e => { e.stopPropagation(); setStage(stage.dataset.state !== 'assembled'); });
+let stageVisible = false, raf = 0;
+new IntersectionObserver(([e]) => { stageVisible = e.isIntersecting; if (stageVisible) loop(); }).observe(stage);
+function loop() {
+  cancelAnimationFrame(raf);
+  if (!stageVisible) return;
+  const sr = stage.getBoundingClientRect(), br = bulb.getBoundingClientRect();
+  const bx = br.left + br.width / 2 - sr.left, by = br.top + br.height / 2 - sr.top;
+  const show = stage.dataset.state === 'scattered';
+  lines.style.opacity = show ? 1 : 0;
+  if (show) blocks.forEach((b, i) => {
+    const r = b.getBoundingClientRect();
+    const l = lineEls[i];
+    l.setAttribute('x1', bx); l.setAttribute('y1', by);
+    l.setAttribute('x2', r.left + r.width / 2 - sr.left); l.setAttribute('y2', r.top + r.height / 2 - sr.top);
+  });
+  raf = requestAnimationFrame(loop);
+}
+lines.style.transition = 'opacity .4s';
+// pointer parallax (fine pointers only)
+if (matchMedia('(pointer:fine)').matches && !RM.matches) {
+  let tx = 0, ty = 0, cx = 0, cy = 0, pr = 0;
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - .5) * 30; ty = ((e.clientY - r.top) / r.height - .5) * 30;
+    if (!pr) pr = requestAnimationFrame(ease);
+  });
+  stage.addEventListener('pointerleave', () => { tx = ty = 0; if (!pr) pr = requestAnimationFrame(ease); });
+  function ease() {
+    cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+    stage.style.setProperty('--px', cx.toFixed(2)); stage.style.setProperty('--py', cy.toFixed(2));
+    pr = (Math.abs(tx - cx) > .05 || Math.abs(ty - cy) > .05) ? requestAnimationFrame(ease) : 0;
+  }
+}
+
+/* marquee */
+const words = ['Lead capture','Quotations','Inventory','Appointments','Paperwork','Payment reminders','Customer chat','Reports','Workflows','Dashboards'];
+$('#marquee').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
+
+/* ---------------------------------------------------------
+   HEADACHE CARDS
+--------------------------------------------------------- */
+$('#pains').innerHTML = PAINS.map((p, i) => {
+  const app = p.a && appById(p.a);
+  return `<button class="pain" aria-expanded="false" data-reveal style="--i:${i % 3}" data-app="${p.a || ''}">
+    <span class="pain__in">
+      <span class="pain__face pain__front"><span class="pain__num">0${i + 1}</span><span class="pain__q">${p.q}</span><span class="pain__flip">How TINKR could help <i>${ico('arrow')}</i></span></span>
+      <span class="pain__face pain__back"><span class="h4">${app ? app.name : 'A TINKR Studio project'}</span><span class="pain__txt">${p.s}</span><span class="meta"><span>${app ? 'Potential solution · Concept' : 'Custom solution'}</span><span class="link-arrow" style="color:#fff">${app ? 'See concept' : 'Talk to Studio'} ${ico('arrow')}</span></span></span>
+    </span></button>`;
+}).join('');
+$('#pains').addEventListener('click', e => {
+  const card = e.target.closest('.pain'); if (!card) return;
+  const open = card.getAttribute('aria-expanded') === 'true';
+  if (open && e.target.closest('.link-arrow')) { location.hash = card.dataset.app ? 'app-' + card.dataset.app : 'studio'; return; }
+  card.setAttribute('aria-expanded', !open);
+});
+
+/* ---------------------------------------------------------
+   TINKR MACHINE — deterministic rules-based matcher.
+   matchProblem() is the single seam to replace with an
+   AI recommendation service later (same input/output shape).
+--------------------------------------------------------- */
+const M = { step: 0, industry: null, painIdx: null, text: '' };
+const mPanel = $('#mPanel'), mVis = $('#mVis'), mCore = $('#mCore'), mLabel = $('#mLabel'), mFeed = $('#mFeed');
+mCore.innerHTML = Array.from({ length: 16 }, (_, n) => `<i style="--n:${n}"></i>`).join('');
+function matchProblem({ painIdx, text }) {
+  if (painIdx != null) { const p = PAINS[painIdx]; return p.a ? { app: appById(p.a), reason: 'challenge' } : { app: null, reason: 'custom' }; }
+  const t = (text || '').toLowerCase();
+  let best = null, score = 0;
+  APPS.forEach(a => { const s = a.kw.reduce((n, k) => n + (t.includes(k) ? 1 : 0), 0); if (s > score) { score = s; best = a; } });
+  return best ? { app: best, reason: 'keywords' } : { app: null, reason: 'nomatch' };
+}
+function setSteps(n) { $$('.m-steps li').forEach((li, i) => li.classList.toggle('done', i < n)); }
+function feed(items) { mFeed.innerHTML = items.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(''); }
+function renderMachine() {
+  setSteps(M.step + (M.step === 2 ? 1 : 0));
+  if (M.step === 0) {
+    mVis.dataset.phase = 'idle'; mLabel.textContent = 'Waiting for a problem'; feed([]);
+    $$('i', mCore).forEach(i => { i.classList.remove('on'); i.style.removeProperty('--c'); });
+    mPanel.innerHTML = `<div class="m-panel"><span class="eyebrow no-dot">Step 1 of 3</span><h3>What kind of business do you run?</h3>
+      <div class="chips" role="radiogroup" aria-label="Business category">${INDUSTRIES.map(i => `<button class="chip" role="radio" aria-checked="${M.industry === i.id}" data-ind="${i.id}">${i.name}</button>`).join('')}<button class="chip" role="radio" aria-checked="${M.industry === 'other'}" data-ind="other">Something else</button></div></div>`;
+  } else if (M.step === 1) {
+    mPanel.innerHTML = `<div class="m-panel"><span class="eyebrow no-dot">Step 2 of 3</span><h3>What's slowing you down?</h3>
+      <div class="chips">${PAINS.map((p, i) => `<button class="chip" aria-pressed="${M.painIdx === i}" data-pain="${i}">${p.q.replace('?', '')}</button>`).join('')}</div>
+      <div class="m-or">or describe it</div>
+      <div class="field"><label for="mText">In your own words <small>(optional, max 300 characters)</small></label><textarea id="mText" maxlength="300" placeholder="e.g. Our dealers keep calling to ask about order status">${esc(M.text)}</textarea></div>
+      <div class="m-actions"><button class="btn" id="mGo">Feed the Machine ${ico('arrow')}</button><button class="m-back" data-mback>Back</button></div>
+      <p class="m-honest">${ico('alert')}<span>Matches come from a simple rules-based comparison with our app catalog. No AI analysis happens here, and nothing you type is stored unless you send an enquiry.</span></p></div>`;
+  }
+}
+mPanel.addEventListener('click', e => {
+  const ind = e.target.closest('[data-ind]');
+  if (ind) { M.industry = ind.dataset.ind; renderMachine(); setTimeout(() => { M.step = 1; renderMachine(); feed([industryName()]); }, RM.matches ? 0 : 260); return; }
+  const p = e.target.closest('[data-pain]');
+  if (p) { const i = +p.dataset.pain; M.painIdx = M.painIdx === i ? null : i; $$('[data-pain]', mPanel).forEach(b => b.setAttribute('aria-pressed', +b.dataset.pain === M.painIdx)); feed([industryName(), M.painIdx != null && PAINS[M.painIdx].q]); return; }
+  if (e.target.closest('[data-mback]')) { M.step = Math.max(0, M.step - 1); renderMachine(); return; }
+  if (e.target.closest('#mGo')) {
+    M.text = ($('#mText')?.value || '').trim();
+    if (M.painIdx == null && M.text.length < 4) { toast('Pick a challenge or describe one first'); $('#mText')?.focus(); return; }
+    run(); return;
+  }
+  if (e.target.closest('[data-mreset]')) { Object.assign(M, { step: 0, industry: null, painIdx: null, text: '' }); renderMachine(); return; }
+  const enq = e.target.closest('[data-menq]');
+  if (enq) openEnquiry(enq.dataset.menq, enq.dataset.app ? appById(enq.dataset.app) : null, machineSummary());
+});
+mPanel.addEventListener('input', e => { if (e.target.id === 'mText') { M.text = e.target.value; feed([industryName(), M.painIdx != null && PAINS[M.painIdx].q, M.text && '“' + M.text.slice(0, 28) + (M.text.length > 28 ? '…' : '') + '”']); } });
+const industryName = () => M.industry === 'other' ? 'Other business' : (INDUSTRIES.find(i => i.id === M.industry)?.name || '');
+function machineSummary() {
+  const p = M.painIdx != null ? PAINS[M.painIdx].q : '';
+  return [p, M.text].filter(Boolean).join(' — ');
+}
+function run() {
+  const result = matchProblem(M);
+  track('business_problem_submitted', { industry: M.industry, matched: result.app?.id || 'none' });
+  M.step = 2; setSteps(3);
+  mPanel.innerHTML = `<div class="m-panel"><span class="eyebrow no-dot">Step 3 of 3</span><h3>Assembling…</h3><p class="muted">Matching your answers against the TINKR catalog.</p></div>`;
+  mVis.dataset.phase = 'build'; mLabel.innerHTML = 'Matching against <b>catalog</b>';
+  const cells = $$('i', mCore); const order = cells.map((_, i) => i).sort(() => Math.random() - .5);
+  const colors = ['var(--teal)', '#fff', 'var(--yellow)', '#9BE7EA'];
+  const dur = RM.matches ? 0 : 1500;
+  order.forEach((idx, k) => setTimeout(() => { cells[idx].style.setProperty('--c', colors[k % 4]); cells[idx].classList.add('on'); }, dur * k / order.length));
+  setTimeout(() => showResult(result), dur + (RM.matches ? 0 : 250));
+}
+function showResult({ app, reason }) {
+  mVis.dataset.phase = 'done';
+  const ind = INDUSTRIES.find(i => i.id === M.industry);
+  if (app) {
+    mLabel.innerHTML = `Match found: <b>${esc(app.name)}</b>`;
+    const why = ind ? `For a ${ind.name.toLowerCase()} business dealing with ${ind.eg}, ` : 'For a business like yours, ';
+    mPanel.innerHTML = `<div class="m-panel"><span class="eyebrow no-dot">Your match</span>
+      <div class="result"><div class="result__head"><span class="result__ico" style="--c:${app.c}">${ico(app.icon)}</span><div><h4>${app.name}</h4><span class="badge" style="margin-top:.4rem">${app.status}</span></div></div>
+      <p class="muted">${why}${app.short.charAt(0).toLowerCase() + app.short.slice(1)} ${reason === 'keywords' ? 'We matched this from the words you used.' : ''}</p>
+      <p class="note">This application is a concept. We'd tailor it to your workflows before building.</p>
+      <div class="m-actions"><button class="btn" data-menq="demo" data-app="${app.id}">Request a demo ${ico('arrow')}</button><button class="btn btn--ghost" data-menq="customize" data-app="${app.id}">Discuss customization</button></div></div>
+      <div class="m-actions"><a class="link-arrow" href="#app-${app.id}">View concept details ${ico('arrow')}</a><button class="m-back" data-mreset>Start over</button></div></div>`;
+  } else {
+    mLabel.innerHTML = 'New idea <b>detected</b>';
+    mPanel.innerHTML = `<div class="m-panel"><span class="eyebrow no-dot">No ready-made match</span>
+      <div class="result"><div class="result__head"><span class="result__ico" style="--c:var(--yellow)">${ico('wand')}</span><h4>Sounds interesting. Let's build something around that.</h4></div>
+      <p class="muted">${reason === 'custom' ? 'Connecting the tools you already use is exactly the kind of work TINKR Studio does.' : 'Nothing in our current catalog fits this exactly, which is often where the best custom apps begin.'}</p>
+      <div class="m-actions"><button class="btn" data-menq="machine">Tell us more ${ico('arrow')}</button><a class="btn btn--ghost" href="#studio">About TINKR Studio</a></div></div>
+      <div class="m-actions"><button class="m-back" data-mreset>Start over</button></div></div>`;
+  }
+  mPanel.querySelector('.m-panel')?.focus?.();
+}
+renderMachine();
+
+/* ---------------------------------------------------------
+   APP CARDS + STORE
+--------------------------------------------------------- */
+const deco = () => `<span class="deco" aria-hidden="true"><i style="--n:0;left:8%;bottom:-12%;width:34%;height:46%;--tx:8px;--ty:-10px;--tr:-8deg"></i><i style="--n:1;right:10%;top:12%;width:16%;height:24%;border-radius:50%;--tx:-10px;--ty:8px;--tr:0deg"></i><i style="--n:2;right:-4%;bottom:10%;width:24%;height:20%;--tx:-12px;--ty:-6px;--tr:10deg"></i></span>`;
+const card = (a, i = 0) => `<a class="app" href="#app-${a.id}" data-reveal style="--i:${i % 3}">
+  <span class="app__art" style="--bg:${a.bg}">${deco()}<span class="badge">${a.status}</span><span class="ico-wrap">${ico(a.icon)}</span></span>
+  <span class="app__body"><h3>${a.name}</h3><p>${a.short}</p>
+  <span class="tags">${a.fns.map(f => `<span class="tag">${FUNCTIONS.find(x => x.id === f).name}</span>`).join('')}</span>
+  <span class="app__reveal"><div><ul>${a.caps.slice(0, 3).map(c => `<li>${ico('check')}${c}</li>`).join('')}</ul></div></span>
+  <span class="app__foot"><span class="link-arrow">View details ${ico('arrow')}</span></span></span></a>`;
+$('#peekApps').innerHTML = APPS.slice(0, 3).map(card).join('');
+
+const F = { q: '', ind: 'all', fn: 'all' };
+const chipRow = (list, key) => [{ id: 'all', name: 'All' }, ...list].map(x => `<button class="chip" aria-pressed="${F[key] === x.id}" data-${key}="${x.id}">${x.name}</button>`).join('');
+function renderFilters() { $('#fInd').innerHTML = chipRow(INDUSTRIES, 'ind'); $('#fFn').innerHTML = chipRow(FUNCTIONS, 'fn'); }
+function renderStore() {
+  const q = F.q.toLowerCase();
+  const list = APPS.filter(a =>
+    (F.ind === 'all' || a.industries.includes(F.ind)) &&
+    (F.fn === 'all' || a.fns.includes(F.fn)) &&
+    (!q || [a.name, a.short, a.problem, ...a.caps, ...a.kw].join(' ').toLowerCase().includes(q)));
+  $('#count').textContent = `${list.length} ${list.length === 1 ? 'application' : 'applications'}${F.ind !== 'all' || F.fn !== 'all' || q ? ' match your filters' : ' in the catalog'}`;
+  const host = $('#storeApps');
+  const paint = () => {
+    host.innerHTML = list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1"><h3 class="h3">No app for that yet.</h3><p class="muted">That might be your next custom app. Tell us about it, or clear the filters.</p><div class="hero__ctas" style="justify-content:center"><button class="btn" data-enquire="studio">Describe your problem</button><button class="btn btn--ghost" id="clearF">Clear filters</button></div></div>`;
+    observe(host);
+  };
+  document.startViewTransition && !RM.matches && host.children.length ? document.startViewTransition(paint) : paint();
+}
+renderFilters();
+$('.filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.ind) F.ind = b.dataset.ind; if (b.dataset.fn) F.fn = b.dataset.fn;
+  renderFilters(); renderStore();
+});
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value.trim(); renderStore(); }, 160); });
+document.addEventListener('click', e => { if (e.target.id === 'clearF') { Object.assign(F, { q: '', ind: 'all', fn: 'all' }); $('#q').value = ''; renderFilters(); renderStore(); } });
+
+function renderDetail(id) {
+  const a = appById(id); const host = $('#appDetail');
+  if (!a) { host.innerHTML = `<a class="crumb" href="#store">${ico('arrow')}Back to the Store</a><h1 class="h2">We couldn't find that app.</h1>`; return; }
+  track('app_viewed', { app: a.id });
+  const others = APPS.filter(x => x.id !== a.id).slice(0, 3);
+  host.innerHTML = `<a class="crumb" href="#store">${ico('arrow')}Back to the Store</a>
+  <div class="d-hero">
+    <div class="sec-head" style="margin:0"><span class="badge">${a.status}</span><h1 class="display split" data-split style="font-size:clamp(2.4rem,1.4rem + 4.4vw,4.8rem)">${a.name}</h1><p class="lede" data-reveal>${a.short}</p>
+      <div class="hero__ctas" data-reveal><button class="btn" data-enquire="demo" data-app="${a.id}">Request a demo ${ico('arrow')}</button><button class="btn btn--ghost" data-enquire="customize" data-app="${a.id}">Customization enquiry</button></div></div>
+    <div class="d-art" style="--bg:${a.bg}" data-reveal="scale">${deco()}<span class="ico-wrap">${ico(a.icon)}</span></div>
+  </div>
+  <div class="d-grid">
+    <article class="d-card" data-reveal><h3>${ico('alert')}The problem it addresses</h3><p class="muted">${a.problem}</p></article>
+    <article class="d-card" data-reveal style="--i:1"><h3>${ico('users')}Who it's for</h3><p class="muted">${a.audience}</p><div class="tags">${a.industries.map(i => `<span class="tag">${INDUSTRIES.find(x => x.id === i).name}</span>`).join('')}</div></article>
+    <article class="d-card" data-reveal><h3>${ico('grid')}Key capabilities</h3><ul>${a.caps.map(c => `<li>${ico('check')}${c}</li>`).join('')}</ul></article>
+    <article class="d-card" data-reveal style="--i:1"><h3>${ico('sliders')}Customization options</h3><ul>${a.custom.map(c => `<li>${ico('check')}${c}</li>`).join('')}</ul></article>
+    <article class="d-card d-wide" data-reveal><h3>${ico('zap')}Illustrative workflow</h3><ol class="flow" style="--n:${a.flow.length}">${a.flow.map(f => `<li>${f}</li>`).join('')}</ol></article>
+    <article class="d-card d-wide" data-reveal><h3>${ico('plug')}Potential integrations</h3><div class="tags">${a.integ.map(i => `<span class="tag" style="font-size:.85rem;padding:.4rem .8rem">${i}</span>`).join('')}</div><p class="note">Potential integrations only. What's possible depends on the tools you use and is confirmed during scoping.</p></article>
+    <div class="d-status d-wide" data-reveal><div><strong style="font-family:var(--f-head);font-size:1.15rem">Availability: ${a.status}</strong><p class="muted" style="font-size:.95rem">This application is in concept stage. Talk to us about a demo of the idea, or about building a version for your business.</p></div><div class="hero__ctas"><button class="btn" data-enquire="demo" data-app="${a.id}">Request a demo</button><button class="btn btn--ghost" data-enquire="customize" data-app="${a.id}">Discuss customization</button></div></div>
+  </div>
+  <div class="sec-head" style="margin:clamp(3rem,2rem + 4vw,5rem) 0 1.5rem"><h2 class="h3">Other concepts you might like</h2></div>
+  <div class="apps apps--three">${others.map(card).join('')}</div>`;
+  observe(host);
+}
+
+/* ---------------------------------------------------------
+   STUDIO JOURNEY (accessible tabs)
+--------------------------------------------------------- */
+const STAGES = [
+  { n:'Think', t:'Understand the real problem', d:'We listen first. What’s slowing you down, who it affects, and what “better” would look like.', g:['A clear problem statement','Agreed goals and priorities'] },
+  { n:'Explore', t:'Look at the options', d:'We check whether an existing TINKR app or reusable components already cover part of the need.', g:['Options: adapt, extend or build new','An honest view of trade-offs'] },
+  { n:'Prototype', t:'See it before it’s built', d:'A clickable prototype lets you and your team try the flow and react early, when changes are cheap.', g:['Interactive prototype','Feedback round with your team'] },
+  { n:'Build', t:'Make it real', d:'We build on proven components and develop the parts unique to your business, with regular check-ins.', g:['Working software in stages','Testing with real scenarios'] },
+  { n:'Launch', t:'Go live with confidence', d:'We deploy, help your team get comfortable, and make sure the app fits into daily work.', g:['Deployment and setup','Team onboarding'] },
+  { n:'Improve', t:'Keep it getting better', d:'Businesses change. We support the application and evolve it as your needs grow, under agreed support terms.', g:['Support and updates','New features as you grow'] },
+];
+let jIdx = 0;
+$('#jTabs').innerHTML = STAGES.map((s, i) => `<button class="j-tab" role="tab" id="jt${i}" aria-controls="jPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>0${i + 1}</small><b>${s.n}</b></button>`).join('');
+function setJ(i, focus) {
+  jIdx = (i + STAGES.length) % STAGES.length;
+  $$('.j-tab').forEach((t, k) => { t.setAttribute('aria-selected', k === jIdx); t.tabIndex = k === jIdx ? 0 : -1; });
+  if (focus) $('#jt' + jIdx).focus();
+  const s = STAGES[jIdx];
+  $('#jPanel').setAttribute('aria-labelledby', 'jt' + jIdx);
+  $('#jPanel').innerHTML = `<div class="j-panel j-anim"><div style="display:grid;gap:.8rem"><span class="eyebrow">Stage 0${jIdx + 1} · ${s.n}</span><h3>${s.t}</h3><p class="muted">${s.d}</p></div><ul>${s.g.map(g => `<li>${ico('check')}${g}</li>`).join('')}</ul></div>`;
+  $('#jBar').style.setProperty('--p', ((jIdx + 1) / STAGES.length * 100) + '%');
+}
+$('#jTabs').addEventListener('click', e => { const t = e.target.closest('.j-tab'); if (t) setJ(+t.id.slice(2)); });
+$('#jTabs').addEventListener('keydown', e => {
+  const m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (m) { e.preventDefault(); setJ(jIdx + m, true); } else if (e.key === 'Home') { e.preventDefault(); setJ(0, true); } else if (e.key === 'End') { e.preventDefault(); setJ(STAGES.length - 1, true); }
+});
+setJ(0);
+
+/* timeline fallback where scroll-driven animations aren't supported */
+if (!CSS.supports('animation-timeline: view()')) {
+  const tl = $('#timeline');
+  addEventListener('scroll', () => {
+    if (tl.offsetParent === null) return;
+    const r = tl.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+    tl.style.setProperty('--fill', p.toFixed(3));
+  }, { passive: true });
+}
+
+/* ---------------------------------------------------------
+   FORMS — one schema-driven builder for every enquiry type.
+   Mirrors future tables: demo_requests, custom_project_requests,
+   experience_center_interests, leads.
+--------------------------------------------------------- */
+const FORM_TYPES = {
+  general:   { title: "Let's Tinkr", sub: 'Tell us what you’re working on. Big or small.', table: 'leads', submit: 'Email TINKR', event: 'business_problem_submitted' },
+  machine:   { title: 'Tell us more', sub: 'Share a bit more about the problem and we’ll get back to you.', table: 'leads', submit: 'Email TINKR', event: 'business_problem_submitted' },
+  demo:      { title: 'Request a demo', sub: 'We’ll walk you through the concept and how it could work for you.', table: 'demo_requests', submit: 'Email demo request', event: 'demo_requested' },
+  customize: { title: 'Customization enquiry', sub: 'Tell us how you’d want this app to fit your business.', table: 'custom_project_requests', submit: 'Email enquiry', event: 'custom_project_enquiry_submitted' },
+  studio:    { title: 'Custom project enquiry', sub: '', table: 'custom_project_requests', submit: "Let's Build Your Idea", event: 'custom_project_enquiry_submitted', extended: true },
+  space:     { title: 'Register interest', sub: '', table: 'experience_center_interests', submit: 'Get Updates', event: 'experience_center_interest_registered', space: true },
+};
+let fid = 0;
+function formHTML(type, app, prefill = '') {
+  const T = FORM_TYPES[type]; const k = 'f' + (++fid);
+  const indOpts = `<option value="">Select…</option>${INDUSTRIES.map(i => `<option value="${i.id}" ${M.industry === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}<option value="other">Other</option>`;
+  const msgLabel = type === 'space' ? '' : (type === 'demo' ? 'Anything we should know? <small>(optional)</small>' : 'Business problem');
+  return `<form class="form" novalidate data-type="${type}" data-app="${app ? app.id : ''}" data-started="${Date.now()}">
+    ${app ? `<div class="result" style="padding:1rem"><div class="result__head"><span class="result__ico" style="--c:${app.c};width:44px;height:44px">${ico(app.icon)}</span><div><strong style="font-family:var(--f-head)">${app.name}</strong><div class="note">${app.status}</div></div></div></div>` : ''}
+    <div class="row">
+      <div class="field"><label for="${k}n">Your name</label><input id="${k}n" name="name" autocomplete="name" maxlength="80" required><span class="err" id="${k}n-e"></span></div>
+      ${type === 'space' ? `<div class="field"><label for="${k}c">Email or phone</label><input id="${k}c" name="contact" autocomplete="email" maxlength="120" required><span class="err" id="${k}c-e"></span></div>`
+        : `<div class="field"><label for="${k}b">Business name</label><input id="${k}b" name="business" autocomplete="organization" maxlength="120" required><span class="err" id="${k}b-e"></span></div>`}
+    </div>
+    ${type === 'space' ? `<div class="field"><label for="${k}city">City <small>(optional)</small></label><input id="${k}city" name="city" autocomplete="address-level2" maxlength="80"></div>
+      <fieldset class="field" style="border:0;padding:0;margin:0"><legend>I'm most interested in <small style="font:500 .8rem var(--f-body);color:var(--ink-3)">(optional)</small></legend><div class="chips" style="margin-top:.4rem">${['Explore','Discover','Create','Events & demos'].map(x => `<label class="chip" style="cursor:pointer"><input type="checkbox" name="interests" value="${x}" style="accent-color:var(--teal)"> ${x}</label>`).join('')}</div></fieldset>`
+      : `<div class="row">
+      <div class="field"><label for="${k}c">Email or phone</label><input id="${k}c" name="contact" autocomplete="email" maxlength="120" required><span class="err" id="${k}c-e"></span></div>
+      <div class="field"><label for="${k}i">Industry</label><select id="${k}i" name="industry" required>${indOpts}</select><span class="err" id="${k}i-e"></span></div>
+    </div>
+    <div class="field"><label for="${k}m">${msgLabel}</label><textarea id="${k}m" name="message" maxlength="1000" ${type === 'demo' ? '' : 'required'} placeholder="${type === 'demo' ? 'e.g. preferred time, team size' : 'What’s slowing you down? Plain words are perfect.'}">${esc(prefill)}</textarea><span class="err" id="${k}m-e"></span></div>`}
+    ${T.extended ? `<div class="row">
+      <div class="field"><label for="${k}t">Timeline <small>(optional)</small></label><select id="${k}t" name="timeline"><option value="">Not sure yet</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>Just exploring</option></select></div>
+      <div class="field"><label for="${k}bud">Budget range <small>(optional)</small></label><select id="${k}bud" name="budget"><option value="">Prefer to discuss</option><option>Under ₹1 lakh</option><option>₹1–5 lakh</option><option>₹5–15 lakh</option><option>Above ₹15 lakh</option></select></div>
+    </div>` : ''}
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" name="consent" required> <span>I agree that TINKR may use the details I email to respond to this enquiry, as described in the <a href="#privacy" style="color:var(--teal-ink);font-weight:600">Privacy Policy</a>.</span></label>
+    <span class="err" data-err="consent"></span>
+    <label class="check"><input type="checkbox" name="marketing"> <span>Send me occasional TINKR updates. <small>(optional)</small></span></label>
+    <div class="form__foot"><button class="btn" type="submit">${T.submit} ${ico('arrow')}</button><span class="note">Opens your email app, addressed to <a href="mailto:info@tinkrspace.com" style="color:var(--teal-ink)">info@tinkrspace.com</a>. Please don't include passwords, bank or ID details.</span></div>
+  </form>`;
+}
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PHONE = /^\+?[\d\s\-()]{8,18}$/;
+function validate(form) {
+  const errs = {}; const v = n => (form.elements[n]?.value || '').trim();
+  if (v('name').length < 2) errs.name = 'Please tell us your name.';
+  if (form.elements.business && v('business').length < 2) errs.business = 'Please add your business name.';
+  if (!EMAIL.test(v('contact')) && !PHONE.test(v('contact'))) errs.contact = 'Enter a valid email address or phone number.';
+  if (form.elements.industry && !v('industry')) errs.industry = 'Please choose an industry.';
+  if (form.elements.message?.required && v('message').length < 10) errs.message = 'A sentence or two helps us understand (10+ characters).';
+  if (!form.elements.consent.checked) errs.consent = 'Please agree so we can respond to you.';
+  $$('.field,.check', form).forEach(f => f.removeAttribute('data-invalid'));
+  $$('.err', form).forEach(e => e.textContent = '');
+  Object.entries(errs).forEach(([n, msg]) => {
+    const el = form.elements[n]; const holder = n === 'consent' ? el.closest('.check') : el.closest('.field');
+    holder.setAttribute('data-invalid', '');
+    const err = n === 'consent' ? $('[data-err="consent"]', form) : $('#' + el.id + '-e', form);
+    err.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', err.id || '');
+  });
+  $$('input,select,textarea', form).forEach(el => { if (!errs[el.name]) el.removeAttribute('aria-invalid'); });
+  const first = Object.keys(errs)[0]; if (first) form.elements[first].focus();
+  return !first;
+}
+
+/* ---------------------------------------------------------
+   SUBMISSION — every enquiry goes to TINKR_EMAIL as a
+   pre-filled email in the visitor's mail app (no data is
+   stored by this page). Production: replace openMail() with a
+   Next.js server action that validates with Zod, stores via
+   Supabase (RLS on) and emails the team.
+--------------------------------------------------------- */
+const TINKR_EMAIL = 'info@tinkrspace.com';
+let lastSubmit = 0;
+function mailHref(subject, body) {
+  return `mailto:${TINKR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function openMail(href) {
+  const a = document.createElement('a'); a.href = href; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+}
+document.addEventListener('submit', e => {
+  const form = e.target.closest('form.form'); if (!form) return;
+  e.preventDefault();
+  if (form.elements.website.value) return; // honeypot: silently ignore bots
+  if (!validate(form)) return;
+  if (Date.now() - +form.dataset.started < 2500) { toast('That was quick! Please check your details and submit again.'); form.dataset.started = 0; return; }
+  if (Date.now() - lastSubmit < 15000) { toast('Please wait a moment before sending another enquiry.'); return; }
+  const type = form.dataset.type, T = FORM_TYPES[type];
+  const fd = new FormData(form);
+  const app = form.dataset.app ? appById(form.dataset.app) : null;
+  const ind = fd.get('industry'); const indName = ind === 'other' ? 'Other' : (INDUSTRIES.find(i => i.id === ind)?.name || '');
+  const fields = { 'Enquiry type': T.title, 'App': app?.name, 'Name': fd.get('name'), 'Business': fd.get('business'), 'Email or phone': fd.get('contact'),
+    'City': fd.get('city'), 'Industry': indName, 'Interested in': fd.getAll('interests').join(', '), 'Timeline': fd.get('timeline'), 'Budget range': fd.get('budget'),
+    'Marketing updates': fd.get('marketing') ? 'Yes, please' : 'No' };
+  const msg = (fd.get('message') || '').trim().slice(0, 1000);
+  const text = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n') + (msg ? `\n\nMessage:\n${msg}` : '');
+  const subject = `${T.title}${app ? ': ' + app.name : ''} — ${fd.get('business') || fd.get('name')}`;
+  const href = mailHref(subject, `Hello TINKR team,\n\n${text}\n\nSent from the TINKR website`);
+  lastSubmit = Date.now(); track(T.event, { type, app: app?.id || null });
+  try { openMail(href); } catch {}
+  const host = form.parentElement;
+  host.innerHTML = `<div class="form-state" role="status" tabindex="-1"><span class="tick">${ico('check')}</span>
+    <h3 class="h3">Almost there, ${esc(String(fd.get('name')).split(' ')[0])}!</h3>
+    <p class="muted">Your email app should open with your ${type === 'space' ? 'interest in TINKR Space' : 'enquiry'} ready to go to <strong>${TINKR_EMAIL}</strong>. Press <strong>Send</strong> in your email app to deliver it.</p>
+    <div class="hero__ctas"><a class="btn btn--sm" href="${href}">${ico('arrow')} Open email again</a><button class="btn btn--ghost btn--sm" data-copy>${ico('copy')} Copy details</button></div>
+    <p class="note">No email app? Copy the details and send them to <a href="mailto:${TINKR_EMAIL}" style="color:var(--teal-ink);font-weight:600">${TINKR_EMAIL}</a> from any email account.</p>
+    <pre>${esc(text)}</pre>
+    <button class="m-back" data-reset-form="${type}" data-app="${app?.id || ''}">Back to the form</button></div>`;
+  host.firstElementChild.focus();
+});
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.closest('.form-state').querySelector('pre').textContent); toast('Copied'); } catch { toast('Select the text to copy it'); } return; }
+  const r = e.target.closest('[data-reset-form]');
+  if (r) { r.closest('.form-state').parentElement.innerHTML = formHTML(r.dataset.resetForm, appById(r.dataset.app)); return; }
+  const q = e.target.closest('[data-enquire]');
+  if (q) { if (drawer.open) drawer.close(); openEnquiry(q.dataset.enquire, q.dataset.app ? appById(q.dataset.app) : null); }
+});
+const modal = $('#modal');
+function openEnquiry(type, app, prefill = '') {
+  const T = FORM_TYPES[type] || FORM_TYPES.general;
+  $('#modalBody').innerHTML = `<div class="form"><div class="modal__head"><h2 id="modalTitle">${T.title}</h2>${T.sub ? `<p class="muted">${T.sub}</p>` : ''}<p class="note">Prefer to write it yourself? Email <a href="mailto:info@tinkrspace.com" style="color:var(--teal-ink);font-weight:600">info@tinkrspace.com</a></p></div><div>${formHTML(type, app, prefill)}</div></div>`;
+  // unwrap nested form padding inside modal
+  const inner = $('#modalBody form'); inner.style.padding = '0'; inner.style.boxShadow = 'none';
+  modal.showModal();
+  setTimeout(() => inner.querySelector('input:not([type=checkbox])')?.focus(), 60);
+}
+modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) modal.close(); });
+$('#studioFormHost').innerHTML = formHTML('studio');
+$('#spaceFormHost').innerHTML = formHTML('space');
+
+/* ---------------------------------------------------------
+   ROUTER (hash-based, View Transitions API)
+--------------------------------------------------------- */
+const VIEWS = ['home', 'store', 'studio', 'space', 'how-it-works', 'about', 'terms', 'privacy'];
+const TITLES = { home: 'TINKR — Think. Tinkr. Transform.', store: 'TINKR Store — Meet your new business superpowers', studio: 'TINKR Studio — Custom AI-powered applications', space: 'TINKR Space — Coming Soon', 'how-it-works': 'How TINKR Works', about: 'About TINKR', terms: 'Terms & Conditions — TINKR', privacy: 'Privacy Policy — TINKR' };
+let current = null;
+function resolve() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h || h === 'top') return { view: 'home' };
+  if (VIEWS.includes(h)) return { view: h };
+  if (h.startsWith('app-')) return { view: 'app', id: h.slice(4) };
+  const el = document.getElementById(h);
+  if (el) { const v = el.closest('[data-view]')?.dataset.view || 'home'; return { view: v, anchor: el }; }
+  return { view: 'home' };
+}
+function swap({ view, id, anchor }) {
+  $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  if (view === 'store') renderStore();
+  if (view === 'app') renderDetail(id);
+  document.title = view === 'app' ? `${appById(id)?.name || 'App'} — TINKR Store` : TITLES[view];
+  $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === view || (view === 'app' && a.dataset.nav === 'store')));
+  $$('[data-nav]').forEach(a => a.hasAttribute('aria-current') ? a.setAttribute('aria-current', 'page') : 0);
+  observe($(`[data-view="${view}"]`));
+  if (anchor) anchor.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+  else scrollTo({ top: 0, behavior: 'instant' });
+}
+function route() {
+  const r = resolve();
+  const key = r.view + (r.id || '');
+  if (key === current) { if (r.anchor) r.anchor.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); return; }
+  const first = current === null; current = key;
+  if (!first && document.startViewTransition && !RM.matches) document.startViewTransition(() => swap(r));
+  else swap(r);
+  if (!first) $('#main').focus({ preventScroll: true });
+}
+addEventListener('hashchange', route);
+route();
+$('#yr').textContent = new Date().getFullYear();
+document.querySelectorAll('.js-date').forEach(e => e.textContent = '15 November 2026');
+})();
+</script>
+</body>
+</html>
